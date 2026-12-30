@@ -8,8 +8,8 @@ enum ClassCategory {
   wellness('Health & Yoga', Icons.self_improvement_rounded, AppColors.successSage, AppColors.successSageSoft),
   crafts('Crafts & Art', Icons.palette_rounded, AppColors.accentTerracotta, AppColors.accentTerracottaSoft),
   cooking('Cooking', Icons.restaurant_rounded, AppColors.warningAmber, AppColors.warningAmberSoft),
-  youth('Youth & Kids', Icons.auto_awesome_rounded, Color(0xFF6B539A), Color(0xFFEEEAF7)),
-  finance('Money Basics', Icons.account_balance_wallet_rounded, Color(0xFF2D6A73), Color(0xFFE3F0F2));
+  youth('Youth & Kids', Icons.auto_awesome_rounded, Color(0xFF1D7A8A), Color(0xFFE3F2F5)),
+  finance('Money Basics', Icons.account_balance_wallet_rounded, Color(0xFF1A6B52), Color(0xFFE4F2EC));
 
   const ClassCategory(this.label, this.icon, this.color, this.softColor);
 

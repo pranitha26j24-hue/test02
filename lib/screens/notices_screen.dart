@@ -6,6 +6,7 @@ import '../models/notice.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
 import '../widgets/language_chip.dart';
+import '../widgets/notilingo_logo.dart';
 import '../widgets/notice_card.dart';
 import '../widgets/post_notice_sheet.dart';
 import '../widgets/section_header.dart';
@@ -73,35 +74,17 @@ class _NoticesScreenState extends State<NoticesScreen> {
         titleSpacing: 16,
         title: Row(
           children: [
-            Container(
-              width: 34,
-              height: 34,
-              decoration: BoxDecoration(
-                color: scheme.primary,
-                borderRadius: BorderRadius.circular(11),
-              ),
-              child: const Icon(
-                Icons.translate_rounded,
-                color: Colors.white,
-                size: 19,
-              ),
-            ),
+            const NotiLingoLogoMark(size: 36),
             const SizedBox(width: 10),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  'NotiLingo',
-                  style: textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.w800,
-                    height: 1.05,
-                  ),
-                ),
+                const NotiLingoWordmark(fontSize: 20),
                 Text(
                   state.selectedNeighbourhoodFilter,
                   style: textTheme.bodySmall?.copyWith(
-                    color: scheme.primary,
-                    fontWeight: FontWeight.w600,
+                    color: scheme.secondary,
+                    fontWeight: FontWeight.w700,
                     height: 1.15,
                   ),
                 ),

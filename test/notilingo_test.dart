@@ -6,6 +6,7 @@ import 'package:notilingo/models/community_class.dart';
 import 'package:notilingo/models/notice.dart';
 import 'package:notilingo/services/storage_service.dart';
 import 'package:notilingo/services/translator_service.dart';
+import 'package:notilingo/widgets/notilingo_logo.dart';
 import 'package:notilingo/state/app_state.dart';
 
 AppState _makeTestState() => AppState(
@@ -139,7 +140,8 @@ void main() {
       await tester.pumpWidget(NotiLingoApp(state: state));
       await tester.pumpAndSettle();
 
-      expect(find.text('NotiLingo'), findsOneWidget);
+      expect(find.byType(NotiLingoLogoMark), findsWidgets);
+      expect(find.byType(NotiLingoWordmark), findsWidgets);
       expect(find.text('Scheduled Water Supply Interruption'), findsWidgets);
 
       // Navigate to Classes tab

@@ -6,6 +6,7 @@ import '../models/community_class.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
 import '../widgets/language_chip.dart';
+import '../widgets/notilingo_logo.dart';
 import '../widgets/registration_pass_sheet.dart';
 import '../widgets/section_header.dart';
 import 'class_detail_screen.dart';
@@ -353,6 +354,53 @@ class ProfileScreen extends StatelessWidget {
             }),
 
           const SizedBox(height: 20),
+          // Brand identity card
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              gradient: AppColors.brandGradient,
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(2),
+                  decoration: BoxDecoration(
+                    color: AppColors.pureWhite.withValues(alpha: 0.25),
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: const NotiLingoLogoMark(size: 46),
+                ),
+                const SizedBox(width: 14),
+                const Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      NotiLingoWordmark(fontSize: 21, onDark: true),
+                      SizedBox(height: 3),
+                      Text(
+                        'Community Notices • Local Classes',
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                          color: Color(0xFFE5F5EE),
+                        ),
+                      ),
+                      SizedBox(height: 2),
+                      Text(
+                        'v1.0.0 • Blue, White & Green Identity',
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: Color(0xFFD7ECFC),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
           // About & Reset card
           Card(
             child: ListTile(

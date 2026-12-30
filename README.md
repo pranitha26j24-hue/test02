@@ -1,8 +1,12 @@
+<p align="center">
+  <img src="./assets/branding/notilingo-banner.png" alt="NotiLingo — Community Notices & Local Classes" width="100%" />
+</p>
+
 # NotiLingo
 
 **Community Notice Translation & Neighbourhood Class Registration** — an offline-first Flutter mobile app built to help diverse neighbourhoods read important civic alerts in their own language and easily join local classes.
 
-> Prompt history is recorded in [`PROMPTS.md`](./PROMPTS.md).
+> Prompt history is recorded in [`PROMPTS.md`](./PROMPTS.md) • Logo & color system in [`BRANDING.md`](./BRANDING.md).
 
 ## Key Features
 

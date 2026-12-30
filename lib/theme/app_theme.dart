@@ -1,47 +1,68 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Design tokens for NotiLingo's warm civic-community visual identity.
+/// Official NotiLingo brand palette — built strictly around civic Blue,
+/// crisp White, and community Green with high-contrast neutral inks.
 class AppColors {
   const AppColors._();
 
-  // Brand & semantic accents (Light)
-  static const Color primaryTeal = Color(0xFF0F5C5C);
-  static const Color primaryTealDark = Color(0xFF0A4040);
-  static const Color primaryTealSoft = Color(0xFFE3F0EF);
+  // Brand Core (Blue • White • Green)
+  static const Color royalBlue = Color(0xFF145DA0);
+  static const Color royalBlueDark = Color(0xFF0E4375);
+  static const Color skyBlue = Color(0xFF2E8BC0);
+  static const Color skyBlueSoft = Color(0xFFE5F1FA);
 
-  static const Color accentTerracotta = Color(0xFFD96B38);
-  static const Color accentTerracottaSoft = Color(0xFFFBEDE6);
+  static const Color leafGreen = Color(0xFF1F8A5B);
+  static const Color leafGreenDark = Color(0xFF166642);
+  static const Color mintSoft = Color(0xFFE5F5EE);
 
-  static const Color successSage = Color(0xFF2E7D5B);
-  static const Color successSageSoft = Color(0xFFE5F2EC);
+  static const Color pureWhite = Color(0xFFFFFFFF);
 
-  static const Color warningAmber = Color(0xFFC27B18);
-  static const Color warningAmberSoft = Color(0xFFFAF1DF);
+  // Backwards-compatible semantic aliases mapped to the Blue/White/Green system
+  static const Color primaryTeal = royalBlue;
+  static const Color primaryTealDark = royalBlueDark;
+  static const Color primaryTealSoft = skyBlueSoft;
 
-  static const Color urgentCrimson = Color(0xFFB8332E);
-  static const Color urgentCrimsonSoft = Color(0xFFFCE9E8);
+  static const Color accentTerracotta = leafGreen;
+  static const Color accentTerracottaSoft = mintSoft;
 
-  static const Color infoSlate = Color(0xFF3A5F8A);
-  static const Color infoSlateSoft = Color(0xFFE7EEF6);
+  static const Color successSage = leafGreen;
+  static const Color successSageSoft = mintSoft;
 
-  // Light surfaces & ink
-  static const Color lightCanvas = Color(0xFFF7F5F0);
-  static const Color lightSurface = Color(0xFFFFFFFF);
-  static const Color lightSurfaceAlt = Color(0xFFF0ECE3);
-  static const Color lightBorder = Color(0xFFE4DFD4);
-  static const Color lightInk = Color(0xFF1A2322);
-  static const Color lightInkMuted = Color(0xFF5A6664);
+  static const Color warningAmber = Color(0xFF2B6FA8);
+  static const Color warningAmberSoft = Color(0xFFE6F0F8);
 
-  // Dark surfaces & ink
-  static const Color darkCanvas = Color(0xFF0F1716);
-  static const Color darkSurface = Color(0xFF172220);
-  static const Color darkSurfaceAlt = Color(0xFF1F2D2B);
-  static const Color darkBorder = Color(0xFF2A3B38);
-  static const Color darkInk = Color(0xFFF2F5F4);
-  static const Color darkInkMuted = Color(0xFFA2B3B0);
-  static const Color darkTeal = Color(0xFF4FB3AE);
-  static const Color darkTealSoft = Color(0xFF1A3A38);
-  static const Color darkTerracotta = Color(0xFFEE8A5C);
+  static const Color urgentCrimson = Color(0xFFC0392B);
+  static const Color urgentCrimsonSoft = Color(0xFFFDECEB);
+
+  static const Color infoSlate = skyBlue;
+  static const Color infoSlateSoft = skyBlueSoft;
+
+  // Light surfaces & ink (crisp White + airy Ice-Blue canvas)
+  static const Color lightCanvas = Color(0xFFF4F8FB);
+  static const Color lightSurface = pureWhite;
+  static const Color lightSurfaceAlt = Color(0xFFEBF2F7);
+  static const Color lightBorder = Color(0xFFD6E2EC);
+  static const Color lightInk = Color(0xFF102438);
+  static const Color lightInkMuted = Color(0xFF536B82);
+
+  // Dark surfaces & ink (deep Civic Navy + Sky Blue + Emerald Green)
+  static const Color darkCanvas = Color(0xFF0B1622);
+  static const Color darkSurface = Color(0xFF132333);
+  static const Color darkSurfaceAlt = Color(0xFF1B3044);
+  static const Color darkBorder = Color(0xFF274159);
+  static const Color darkInk = Color(0xFFF2F7FB);
+  static const Color darkInkMuted = Color(0xFF9EB5CA);
+  static const Color darkBlue = Color(0xFF5AA9E6);
+  static const Color darkBlueSoft = Color(0xFF163654);
+  static const Color darkGreen = Color(0xFF47C48B);
+  static const Color darkGreenSoft = Color(0xFF143C2E);
+
+  /// Signature diagonal brand gradient used across hero identity surfaces.
+  static const LinearGradient brandGradient = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [royalBlue, skyBlue, leafGreen],
+  );
 }
 
 class AppTheme {
@@ -50,27 +71,27 @@ class AppTheme {
   static ThemeData light() {
     const colorScheme = ColorScheme(
       brightness: Brightness.light,
-      primary: AppColors.primaryTeal,
-      onPrimary: Colors.white,
-      primaryContainer: AppColors.primaryTealSoft,
-      onPrimaryContainer: AppColors.primaryTealDark,
-      secondary: AppColors.accentTerracotta,
-      onSecondary: Colors.white,
-      secondaryContainer: AppColors.accentTerracottaSoft,
-      onSecondaryContainer: Color(0xFF7D3413),
-      tertiary: AppColors.successSage,
-      onTertiary: Colors.white,
-      tertiaryContainer: AppColors.successSageSoft,
-      onTertiaryContainer: Color(0xFF194A35),
+      primary: AppColors.royalBlue,
+      onPrimary: AppColors.pureWhite,
+      primaryContainer: AppColors.skyBlueSoft,
+      onPrimaryContainer: AppColors.royalBlueDark,
+      secondary: AppColors.leafGreen,
+      onSecondary: AppColors.pureWhite,
+      secondaryContainer: AppColors.mintSoft,
+      onSecondaryContainer: AppColors.leafGreenDark,
+      tertiary: AppColors.leafGreen,
+      onTertiary: AppColors.pureWhite,
+      tertiaryContainer: AppColors.mintSoft,
+      onTertiaryContainer: AppColors.leafGreenDark,
       error: AppColors.urgentCrimson,
-      onError: Colors.white,
+      onError: AppColors.pureWhite,
       errorContainer: AppColors.urgentCrimsonSoft,
-      onErrorContainer: Color(0xFF731B18),
+      onErrorContainer: Color(0xFF781F17),
       surface: AppColors.lightSurface,
       onSurface: AppColors.lightInk,
       onSurfaceVariant: AppColors.lightInkMuted,
       outline: AppColors.lightBorder,
-      outlineVariant: Color(0xFFECE8DF),
+      outlineVariant: Color(0xFFE3ECF3),
       surfaceContainerHighest: AppColors.lightSurfaceAlt,
     );
 
@@ -78,25 +99,25 @@ class AppTheme {
       colorScheme: colorScheme,
       scaffoldBg: AppColors.lightCanvas,
       cardBorder: AppColors.lightBorder,
-      navBg: AppColors.lightSurface,
+      navBg: AppColors.pureWhite,
     );
   }
 
   static ThemeData dark() {
     const colorScheme = ColorScheme(
       brightness: Brightness.dark,
-      primary: AppColors.darkTeal,
-      onPrimary: Color(0xFF062624),
-      primaryContainer: AppColors.darkTealSoft,
-      onPrimaryContainer: Color(0xFFB5E6E3),
-      secondary: AppColors.darkTerracotta,
-      onSecondary: Color(0xFF3E1907),
-      secondaryContainer: Color(0xFF4B2818),
-      onSecondaryContainer: Color(0xFFFFD8C6),
-      tertiary: Color(0xFF68BD96),
-      onTertiary: Color(0xFF082D1D),
-      tertiaryContainer: Color(0xFF193C2D),
-      onTertiaryContainer: Color(0xFFC1EBDA),
+      primary: AppColors.darkBlue,
+      onPrimary: Color(0xFF061E33),
+      primaryContainer: AppColors.darkBlueSoft,
+      onPrimaryContainer: Color(0xFFC9E5FA),
+      secondary: AppColors.darkGreen,
+      onSecondary: Color(0xFF06291B),
+      secondaryContainer: AppColors.darkGreenSoft,
+      onSecondaryContainer: Color(0xFFC0F0DA),
+      tertiary: AppColors.darkGreen,
+      onTertiary: Color(0xFF06291B),
+      tertiaryContainer: AppColors.darkGreenSoft,
+      onTertiaryContainer: Color(0xFFC0F0DA),
       error: Color(0xFFEF7A74),
       onError: Color(0xFF410D0A),
       errorContainer: Color(0xFF4F1D1B),
@@ -105,7 +126,7 @@ class AppTheme {
       onSurface: AppColors.darkInk,
       onSurfaceVariant: AppColors.darkInkMuted,
       outline: AppColors.darkBorder,
-      outlineVariant: Color(0xFF23322F),
+      outlineVariant: Color(0xFF21374C),
       surfaceContainerHighest: AppColors.darkSurfaceAlt,
     );
 
@@ -324,7 +345,7 @@ class AppTheme {
         behavior: SnackBarBehavior.floating,
         backgroundColor: isDark ? AppColors.darkSurfaceAlt : AppColors.lightInk,
         contentTextStyle: const TextStyle(
-          color: Colors.white,
+          color: AppColors.pureWhite,
           fontSize: 13.5,
           fontWeight: FontWeight.w500,
         ),
