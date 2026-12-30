@@ -1,1 +1,70 @@
-# test02
+# NotiLingo
+
+**Community Notice Translation & Neighbourhood Class Registration** — an offline-first Flutter mobile app built to help diverse neighbourhoods read important civic alerts in their own language and easily join local classes.
+
+> Prompt history is recorded in [`PROMPTS.md`](./PROMPTS.md).
+
+## Key Features
+
+### 1. Community Notice Translation (`Notices`)
+- Browse verified local alerts across **Utilities, Safety, Health, Events, Transit, and Waste & Clean**.
+- Instant live reading language switching across **7 languages**:
+  - English (`EN`), Tamil (`தமிழ்`), Hindi (`हिन्दी`), Spanish (`Español`), French (`Français`), Chinese (`中文`), and Arabic (`العربية`, with full **RTL** layout).
+- Urgent pinned alert banner for high-priority disruptions.
+- **Translated / Original / Compare** bilingual detail views with extracted key facts (Date, Time, Location, Contact, Issuer).
+- One-tap **Show original / Translate** toggle, **Listen** voice preview indicator, **Bookmark**, **Mark as Read** acknowledgement counter, **Copy**, and **Improve Translation** community edits.
+- **Post Notice** modal to publish new neighbourhood notices with automatic 7-language summaries.
+
+### 2. Neighbourhood Class Registration (`Classes`)
+- Discover free and low-cost workshops across **Language, Digital Skills, Health & Yoga, Crafts & Art, Cooking, Youth & Kids, and Money Basics**.
+- Live seat capacity bar and automatic **Register** / **Join Waitlist** status handling.
+- Full registration flow generating a **Digital Class Pass** with deterministic QR-style check-in code, attendee details, language help request, clipboard copy, and **Cancel Seat** (immediately frees the seat).
+- Filter by **All / Registered / Waitlist**, topic, neighbourhood, or search query.
+- **Host Class** form so residents can list new community sessions.
+
+### 3. Instant Notice Translator (`Translate`)
+- Auto-detects scripts (Tamil, Devanagari/Hindi, Arabic, Chinese, Spanish, French, English).
+- Quick sample notice chips (`Water Cut`, `Health Camp`, `Street Cleaning`, `Tamil Notice`, `Yoga Class`) for instant testing.
+- Transparent quality badges: **Verified Community Match** vs **Offline Phrase Assist** with extracted key facts (priority, cost, times, phone numbers).
+- Translation history (persisted locally), clipboard Paste/Copy, **Share Notice** directly to the board, and a categorized **Community Phrasebook**.
+
+### 4. Accessibility & Profile (`Profile`)
+- Editable member profile and home neighbourhood.
+- Live **Reading Text Size** (`Normal` / `Large` / `XL`) scaling across the entire app.
+- **Light / Dark / System** Material 3 themes.
+- Quick access to **My Class Registrations**, **Saved Notices**, and **Reset Demo Data**.
+
+## Tech Stack & Architecture
+
+- **Framework:** Flutter (Material 3, Dart 3)
+- **State & Storage:** `provider` (`ChangeNotifier`) + offline JSON persistence (pure Dart with safe in-memory fallback on web/tests — zero native plugin symlinks required)
+- **Platforms:** Android, Web, Windows
+
+```
+lib/
+  main.dart                   # App entry & Material 3 theme/scaler wiring
+  app_shell.dart              # 4-tab bottom navigation shell
+  theme/app_theme.dart        # Warm civic-community light & dark design tokens
+  models/                     # AppLanguage, CommunityNotice, CommunityClass, TranslationRecord, UserProfile
+  data/                       # Multilingual seed notices, seed classes, and community phrasebook
+  services/                   # Offline TranslatorService & StorageService
+  state/app_state.dart        # Reactive ChangeNotifier store
+  widgets/                    # NoticeCard, ClassCard, LanguageChip, sheets & pass graphic
+  screens/                    # Notices, NoticeDetail, Classes, ClassDetail, Translate, Profile
+test/
+  notilingo_test.dart         # Unit & widget tests covering translation, registration, RTL & themes
+```
+
+## Getting Started
+
+```powershell
+flutter pub get
+flutter test
+flutter run
+```
+
+To build a release Android APK:
+
+```powershell
+flutter build apk --release
+```
