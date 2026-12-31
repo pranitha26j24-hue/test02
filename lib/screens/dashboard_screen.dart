@@ -147,7 +147,7 @@ class DashboardScreen extends StatelessWidget {
                 _QuickActionData(
                   icon: Icons.translate_rounded,
                   label: 'Translate Notice',
-                  caption: '7 languages',
+                  caption: '12 languages',
                   color: AppColors.royalBlue,
                   onTap: () => state.setTab(3),
                 ),

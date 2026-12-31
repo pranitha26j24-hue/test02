@@ -171,3 +171,22 @@ Created a cohesive, responsive **User Dashboard (`Home`)** bringing together all
   - **Community Notices** feed using `NoticeCard` with auto-translation, bookmarking, and read-aloud preview.
 - Added **Home** as the primary tab in the adaptive 5-tab `AppShell` (`NavigationBar` on phones, `NavigationRail` on tablets/desktop) and updated tab navigation indices across `NoticesScreen` and `ProfileScreen`.
 - Updated `test/notilingo_test.dart` to cover all Dashboard sections and 5-tab navigation.
+
+---
+
+## Prompt 9 — Language Selection
+
+- **Author / GitHub Username:** `pranitha26j24-hue`
+- **Repository:** `https://github.com/pranitha26j24-hue/test02`
+- **Date:** 2026-12-31
+
+### Prompt Text
+
+> `9 – Language Selection:Support English, Tamil, Hindi, Malayalam, Telugu and other regional languages.`
+
+### Outcome Summary
+
+Expanded **NotiLingo** language selection from 7 to **12 languages** with a searchable, grouped picker:
+- Updated `AppLanguage` (`lib/models/app_language.dart`) to include **English** (`EN`), **Tamil** (`TA` • தமிழ்), **Hindi** (`HI` • हिन्दी), **Malayalam** (`ML` • മലയാളം), **Telugu** (`TE` • తెలుగు), **Kannada** (`KN` • ಕನ್ನಡ), **Bengali** (`BN` • বাংলা), **Marathi** (`MR` • मराठी), **Spanish** (`ES`), **French** (`FR`), **Chinese** (`ZH`), and **Arabic** (`AR` • RTL), with `regionalLanguages` and `globalLanguages` groupings.
+- Upgraded `showLanguagePickerSheet` (`lib/widgets/language_chip.dart`) into a `DraggableScrollableSheet` with live **search**, **English & Regional Languages** and **More Global Languages** sections, native scripts, and region badges.
+- Updated UI copy across Dashboard, Welcome, Onboarding, Sign Up, Splash, and Post Notice screens to reflect all 12 supported languages.

@@ -89,7 +89,7 @@ class _PostNoticeFormState extends State<_PostNoticeForm> {
                 Text('Post Community Notice', style: textTheme.titleLarge),
                 const SizedBox(height: 4),
                 Text(
-                  'Automatically generates quick summaries for all 7 neighbourhood languages.',
+                  'Automatically generates quick summaries for all 12 neighbourhood languages.',
                   style: textTheme.bodyMedium,
                 ),
                 const SizedBox(height: 14),

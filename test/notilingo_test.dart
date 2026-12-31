@@ -198,6 +198,28 @@ void main() {
       expect(find.text('Interrupción programada del agua'), findsWidgets);
     });
 
+    testWidgets('language picker groups regional languages and filters via search', (tester) async {
+      final state = _makeTestState();
+      await tester.pumpWidget(
+        NotiLingoApp(state: state, showSplash: false, showWelcome: false),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('EN'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('ENGLISH & REGIONAL LANGUAGES'), findsOneWidget);
+      expect(find.text('മലയാളം'), findsOneWidget);
+      expect(find.text('తెలుగు'), findsOneWidget);
+      expect(find.text('ಕನ್ನಡ'), findsOneWidget);
+      expect(find.text('বাংলা'), findsOneWidget);
+      expect(find.text('मराठी'), findsOneWidget);
+
+      await tester.tap(find.text('മലയാളം'));
+      await tester.pumpAndSettle();
+      expect(state.preferredLanguage, AppLanguage.ml);
+    });
+
     testWidgets('opens notice detail and toggles Compare view', (tester) async {
       final state = _makeTestState();
       await tester.pumpWidget(

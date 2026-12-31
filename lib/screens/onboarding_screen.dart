@@ -28,7 +28,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       tag: 'COMMUNITY NOTICES',
       title: 'Read every neighbourhood alert in your language',
       description:
-          'Switch live across 7 languages including Tamil, Hindi, Spanish, French, Chinese, and RTL Arabic — or compare translated and original notices side by side.',
+          'Switch live across 12 languages including English, Tamil, Hindi, Malayalam, Telugu, Kannada, Bengali, Marathi, and RTL Arabic — or compare notices side by side.',
       highlights: ['Urgent pinned alerts', 'Original / Compare view', 'Offline phrasebook'],
     ),
     _TourSlideData(

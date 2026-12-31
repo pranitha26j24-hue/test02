@@ -12,8 +12,9 @@
 
 ### 1. Community Notice Translation (`Notices`)
 - Browse verified local alerts across **Utilities, Safety, Health, Events, Transit, and Waste & Clean**.
-- Instant live reading language switching across **7 languages**:
-  - English (`EN`), Tamil (`தமிழ்`), Hindi (`हिन्दी`), Spanish (`Español`), French (`Français`), Chinese (`中文`), and Arabic (`العربية`, with full **RTL** layout).
+- Instant live reading language switching across **12 languages**:
+  - **English & Regional (India):** English (`EN`), Tamil (`தமிழ்`), Hindi (`हिन्दी`), Malayalam (`മലയാളം`), Telugu (`తెలుగు`), Kannada (`ಕನ್ನಡ`), Bengali (`বাংলা`), Marathi (`मराठी`).
+  - **Global:** Spanish (`Español`), French (`Français`), Chinese (`中文`), and Arabic (`العربية`, with full **RTL** layout).
 - Urgent pinned alert banner for high-priority disruptions.
 - **Translated / Original / Compare** bilingual detail views with extracted key facts (Date, Time, Location, Contact, Issuer).
 - One-tap **Show original / Translate** toggle, **Listen** voice preview indicator, **Bookmark**, **Mark as Read** acknowledgement counter, **Copy**, and **Improve Translation** community edits.

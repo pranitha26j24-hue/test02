@@ -77,7 +77,7 @@ class WelcomeScreen extends StatelessWidget {
                   borderRadius: BorderRadius.circular(999),
                 ),
                 child: const Text(
-                  '7 LANGUAGES • OFFLINE-FIRST',
+                  '12 LANGUAGES • OFFLINE-FIRST',
                   style: TextStyle(
                     fontSize: 10.5,
                     fontWeight: FontWeight.w800,
@@ -132,7 +132,7 @@ class WelcomeScreen extends StatelessWidget {
           color: AppColors.royalBlue,
           title: 'Community Notice Translation',
           subtitle:
-              'Read water, transit, health, and safety alerts in English, Tamil, Hindi, Spanish, French, Chinese, or Arabic.',
+              'Read water, transit, health, and safety alerts in English, Tamil, Hindi, Malayalam, Telugu, Kannada, Bengali, Marathi, and more.',
         ),
         const SizedBox(height: 10),
         const _PurposeTile(

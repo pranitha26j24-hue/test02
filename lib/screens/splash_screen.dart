@@ -49,7 +49,7 @@ class _SplashScreenState extends State<SplashScreen>
   static const List<String> _loadingMessages = [
     'Preparing multilingual notices…',
     'Loading neighbourhood classes…',
-    'Setting up 7 languages…',
+    'Setting up 12 languages…',
   ];
 
   @override

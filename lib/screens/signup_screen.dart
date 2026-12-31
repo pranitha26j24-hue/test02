@@ -172,7 +172,7 @@ class _SignupScreenState extends State<SignupScreen> {
             ),
           ),
           SizedBox(height: 20),
-          _BenefitLine(icon: Icons.verified_rounded, text: 'Instant alerts in 7 languages'),
+          _BenefitLine(icon: Icons.verified_rounded, text: 'Instant alerts in 12 languages'),
           SizedBox(height: 10),
           _BenefitLine(icon: Icons.confirmation_number_rounded, text: 'One-tap class registration'),
           SizedBox(height: 10),
