@@ -105,3 +105,24 @@ Built a responsive, welcoming landing experience for **NotiLingo** explaining th
 - Created `lib/widgets/login_sheet.dart` providing a validated sign-in bottom sheet (email/phone, password with visibility toggle, remember-me checkbox, and **Continue as Guest** option).
 - Connected the launch flow `SplashScreen → WelcomeScreen → AppShell` in `lib/main.dart` and `lib/screens/splash_screen.dart`, and added **View Welcome Page** in `lib/screens/profile_screen.dart`.
 - Added widget tests for the Splash → Welcome transition and Login bottom sheet flow in `test/notilingo_test.dart`.
+
+---
+
+## Prompt 6 — User Registration
+
+- **Author / GitHub Username:** `pranitha26j24-hue`
+- **Repository:** `https://github.com/pranitha26j24-hue/test02`
+- **Date:** 2026-12-31
+
+### Prompt Text
+
+> `6-User Registration`
+> `Develop a signup page with name, email, mobile number, password and preferred language. push and commit this prompt in username pranitha26j24-hue ,repository:github.com/pranitha26j24-hue/test02`
+
+### Outcome Summary
+
+Developed a responsive, fully validated **User Registration (Sign Up)** page for **NotiLingo**:
+- Built `lib/screens/signup_screen.dart` with validated inputs for **Full Name**, **Email Address**, **Mobile Number**, **Password** (with show/hide toggle & live strength meter), **Preferred Language** (all 7 languages with native scripts & RTL indicator), optional **Neighbourhood**, and community guidelines consent checkbox.
+- Extended `UserProfile` (`lib/models/user_profile.dart`) and `AppState.registerUser(...)` (`lib/state/app_state.dart`) to persist `email`, `mobileNumber`, `preferredLanguage`, and `isRegistered` locally.
+- Connected **Get Started** on `WelcomeScreen`, **Create Account** on `LoginSheet`, and **User Registration (Sign Up)** in `ProfileScreen` (plus email/mobile fields in Edit Profile).
+- Added widget test coverage verifying full registration, password strength feedback, and navigation into `AppShell` in `test/notilingo_test.dart`.

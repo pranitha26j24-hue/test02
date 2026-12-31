@@ -212,17 +212,45 @@ class AppState extends ChangeNotifier {
 
   void updateProfile({
     String? displayName,
+    String? email,
+    String? mobileNumber,
     String? neighbourhood,
+    AppLanguage? preferredLanguage,
     double? textScale,
     ThemeMode? themeMode,
     bool? autoTranslate,
+    bool? isRegistered,
   }) {
     _profile = _profile.copyWith(
       displayName: displayName,
+      email: email,
+      mobileNumber: mobileNumber,
       neighbourhood: neighbourhood,
+      preferredLanguage: preferredLanguage,
       textScale: textScale,
       themeMode: themeMode,
       autoTranslate: autoTranslate,
+      isRegistered: isRegistered,
+    );
+    notifyListeners();
+    _persist();
+  }
+
+  /// Persists a newly registered resident's details locally.
+  void registerUser({
+    required String name,
+    required String email,
+    required String mobileNumber,
+    required AppLanguage preferredLanguage,
+    String? neighbourhood,
+  }) {
+    _profile = _profile.copyWith(
+      displayName: name.trim(),
+      email: email.trim(),
+      mobileNumber: mobileNumber.trim(),
+      preferredLanguage: preferredLanguage,
+      neighbourhood: neighbourhood ?? _profile.neighbourhood,
+      isRegistered: true,
     );
     notifyListeners();
     _persist();

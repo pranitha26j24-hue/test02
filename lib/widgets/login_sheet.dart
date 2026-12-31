@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../screens/signup_screen.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
 import 'notilingo_logo.dart';
@@ -203,6 +204,30 @@ class _LoginSheetContentState extends State<_LoginSheetContent> {
                     padding: const EdgeInsets.symmetric(vertical: 13),
                   ),
                   child: const Text('Continue as Guest'),
+                ),
+                const SizedBox(height: 6),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      'New to NotiLingo?',
+                      style: textTheme.bodySmall,
+                    ),
+                    TextButton(
+                      onPressed: () {
+                        Navigator.of(context).pop(false);
+                        Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => const SignupScreen(),
+                          ),
+                        );
+                      },
+                      child: const Text(
+                        'Create Account',
+                        style: TextStyle(fontWeight: FontWeight.w800),
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),

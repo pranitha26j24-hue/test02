@@ -13,6 +13,7 @@ import '../widgets/section_header.dart';
 import 'class_detail_screen.dart';
 import 'notice_detail_screen.dart';
 import 'onboarding_screen.dart';
+import 'signup_screen.dart';
 import 'splash_screen.dart';
 import 'welcome_screen.dart';
 
@@ -430,6 +431,28 @@ class ProfileScreen extends StatelessWidget {
                 children: [
                   ListTile(
                     leading: TintedIconBox(
+                      icon: Icons.person_add_alt_1_outlined,
+                      color: scheme.primary,
+                    ),
+                    title: const Text(
+                      'User Registration (Sign Up)',
+                      style: TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    subtitle: Text(
+                      profile.isRegistered
+                          ? '${profile.email} • ${profile.mobileNumber}'
+                          : 'Create account with email, mobile & language',
+                    ),
+                    trailing: const Icon(Icons.chevron_right_rounded),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const SignupScreen(isPreview: true),
+                      ),
+                    ),
+                  ),
+                  const Divider(),
+                  ListTile(
+                    leading: TintedIconBox(
                       icon: Icons.waving_hand_outlined,
                       color: scheme.secondary,
                     ),
@@ -553,6 +576,8 @@ class ProfileScreen extends StatelessWidget {
     AppState state,
   ) {
     final nameCtrl = TextEditingController(text: state.profile.displayName);
+    final emailCtrl = TextEditingController(text: state.profile.email);
+    final mobileCtrl = TextEditingController(text: state.profile.mobileNumber);
     var selectedArea = state.profile.neighbourhood;
 
     return showModalBottomSheet<void>(
@@ -584,6 +609,24 @@ class ProfileScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 12),
+                  TextField(
+                    controller: emailCtrl,
+                    keyboardType: TextInputType.emailAddress,
+                    decoration: const InputDecoration(
+                      labelText: 'Email Address',
+                      prefixIcon: Icon(Icons.email_outlined),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  TextField(
+                    controller: mobileCtrl,
+                    keyboardType: TextInputType.phone,
+                    decoration: const InputDecoration(
+                      labelText: 'Mobile Number',
+                      prefixIcon: Icon(Icons.phone_outlined),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
                   DropdownButtonFormField<String>(
                     initialValue: selectedArea,
                     decoration: const InputDecoration(
@@ -606,6 +649,8 @@ class ProfileScreen extends StatelessWidget {
                       if (trimmed.isNotEmpty) {
                         state.updateProfile(
                           displayName: trimmed,
+                          email: emailCtrl.text.trim(),
+                          mobileNumber: mobileCtrl.text.trim(),
                           neighbourhood: selectedArea,
                         );
                       }

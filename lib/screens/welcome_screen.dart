@@ -9,6 +9,7 @@ import '../widgets/login_sheet.dart';
 import '../widgets/notilingo_logo.dart';
 import '../widgets/responsive_layout.dart';
 import 'onboarding_screen.dart';
+import 'signup_screen.dart';
 
 /// Welcoming landing page explaining NotiLingo's purpose with crisp
 /// **Get Started** and **Login** actions across phone, tablet, and desktop.
@@ -194,7 +195,21 @@ class WelcomeScreen extends StatelessWidget {
               letterSpacing: 0.1,
             ),
           ),
-          onPressed: () => _enterApp(context),
+          onPressed: () {
+            if (isPreview) {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const SignupScreen(isPreview: true),
+                ),
+              );
+            } else {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const SignupScreen(),
+                ),
+              );
+            }
+          },
           icon: const Icon(Icons.arrow_forward_rounded, size: 20),
           label: const Text('Get Started'),
         ),

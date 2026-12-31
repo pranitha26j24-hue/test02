@@ -7,6 +7,7 @@ import 'package:notilingo/models/notice.dart';
 import 'package:notilingo/services/storage_service.dart';
 import 'package:notilingo/services/translator_service.dart';
 import 'package:notilingo/screens/onboarding_screen.dart';
+import 'package:notilingo/screens/signup_screen.dart';
 import 'package:notilingo/screens/splash_screen.dart';
 import 'package:notilingo/screens/welcome_screen.dart';
 import 'package:notilingo/widgets/notilingo_logo.dart';
@@ -300,6 +301,50 @@ void main() {
       // Guest sign-in enters AppShell
       await tester.tap(find.text('Continue as Guest'));
       await tester.pumpAndSettle();
+      expect(find.text('Post Notice'), findsOneWidget);
+    });
+
+    testWidgets('SignupScreen registers user with name, email, mobile, password & language', (tester) async {
+      final state = _makeTestState();
+      await tester.pumpWidget(
+        NotiLingoApp(state: state, showSplash: false, showWelcome: true),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.ensureVisible(find.text('Get Started'));
+      await tester.tap(find.text('Get Started'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(SignupScreen), findsOneWidget);
+      expect(find.text('Create Account'), findsWidgets);
+
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Full Name'),
+        'Ananya Patel',
+      );
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Email Address'),
+        'ananya@example.com',
+      );
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Mobile Number'),
+        '+91 9876543210',
+      );
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Password'),
+        'Strong#2026',
+      );
+      await tester.pump();
+      expect(find.text('Strong password'), findsOneWidget);
+
+      await tester.ensureVisible(find.text('Create Account').last);
+      await tester.tap(find.text('Create Account').last);
+      await tester.pumpAndSettle();
+
+      expect(state.profile.displayName, 'Ananya Patel');
+      expect(state.profile.email, 'ananya@example.com');
+      expect(state.profile.mobileNumber, '+91 9876543210');
+      expect(state.profile.isRegistered, isTrue);
       expect(find.text('Post Notice'), findsOneWidget);
     });
   });
