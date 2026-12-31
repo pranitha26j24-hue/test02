@@ -147,3 +147,27 @@ Built a full-page, responsive, security-focused **User Login** experience for **
 - Implemented an interactive **Forgot Password** modal flow with email validation, masked email confirmation (`p****a@domain`), and resend / try-another-email controls.
 - Connected `LoginScreen` from `WelcomeScreen`, `SignupScreen`, and `ProfileScreen` (**User Login / Switch Account**), plus **Continue as Guest** and **Create Account** links.
 - Updated `test/notilingo_test.dart` to verify `LoginScreen`, Forgot Password recovery flow, and guest entry into `AppShell`.
+
+---
+
+## Prompt 8 — User Dashboard
+
+- **Author / GitHub Username:** `pranitha26j24-hue`
+- **Repository:** `https://github.com/pranitha26j24-hue/test02`
+- **Date:** 2026-12-31
+
+### Prompt Text
+
+> `8 – User Dashboard:Create a dashboard displaying community notices, upcoming classes, announcements and quick-access buttons.push and commit this prompt in username pranitha26j24-hue ,repository:github.com/pranitha26j24-hue/test02`
+
+### Outcome Summary
+
+Created a cohesive, responsive **User Dashboard (`Home`)** bringing together all core NotiLingo workflows in one view:
+- Built `lib/screens/dashboard_screen.dart` with:
+  - Dynamic time-of-day **Hero Card** showing unread alerts, joined classes, saved count, neighbourhood, and active reading language.
+  - **Quick Access** button grid (**Translate Notice**, **Post Notice**, **Join a Class**, **Host Class**) — 2×2 on phones, 4-across on tablets/desktop.
+  - Horizontal **Announcements** carousel highlighting urgent and important neighbourhood alerts.
+  - **Upcoming Classes** section prioritizing confirmed registrations (with instant **Pass** button) alongside live seat availability bars.
+  - **Community Notices** feed using `NoticeCard` with auto-translation, bookmarking, and read-aloud preview.
+- Added **Home** as the primary tab in the adaptive 5-tab `AppShell` (`NavigationBar` on phones, `NavigationRail` on tablets/desktop) and updated tab navigation indices across `NoticesScreen` and `ProfileScreen`.
+- Updated `test/notilingo_test.dart` to cover all Dashboard sections and 5-tab navigation.

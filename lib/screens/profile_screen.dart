@@ -129,7 +129,7 @@ class ProfileScreen extends StatelessWidget {
                   label: 'Classes Joined',
                   icon: Icons.confirmation_number_outlined,
                   tint: AppColors.successSage,
-                  onTap: () => state.setTab(1),
+                  onTap: () => state.setTab(2),
                 ),
                 const SizedBox(width: 8),
                 StatTile(
@@ -255,7 +255,7 @@ class ProfileScreen extends StatelessWidget {
                   ),
                 ),
                 TextButton(
-                  onPressed: () => state.setTab(1),
+                  onPressed: () => state.setTab(2),
                   child: const Text('Browse'),
                 ),
               ],

@@ -149,7 +149,15 @@ void main() {
 
       expect(find.byType(NotiLingoLogoMark), findsWidgets);
       expect(find.byType(NotiLingoWordmark), findsWidgets);
+      expect(find.text('Quick Access'), findsOneWidget);
+      expect(find.text('Announcements'), findsOneWidget);
+      expect(find.text('Upcoming Classes'), findsOneWidget);
       expect(find.text('Scheduled Water Supply Interruption'), findsWidgets);
+
+      // Navigate to Notices tab
+      await tester.tap(find.text('Notices'));
+      await tester.pumpAndSettle();
+      expect(find.text('Post Notice'), findsOneWidget);
 
       // Navigate to Classes tab
       await tester.tap(find.text('Classes'));
@@ -313,7 +321,11 @@ void main() {
       await tester.ensureVisible(find.text('Continue as Guest'));
       await tester.tap(find.text('Continue as Guest'));
       await tester.pumpAndSettle();
-      expect(find.text('Post Notice'), findsOneWidget);
+      // Verify Dashboard displays notices, classes, announcements & quick-access buttons
+      expect(find.text('Quick Access'), findsOneWidget);
+      expect(find.text('Announcements'), findsOneWidget);
+      expect(find.text('Upcoming Classes'), findsOneWidget);
+      expect(find.text('Community Notices'), findsOneWidget);
     });
 
     testWidgets('SignupScreen registers user with name, email, mobile, password & language', (tester) async {
@@ -357,7 +369,11 @@ void main() {
       expect(state.profile.email, 'ananya@example.com');
       expect(state.profile.mobileNumber, '+91 9876543210');
       expect(state.profile.isRegistered, isTrue);
-      expect(find.text('Post Notice'), findsOneWidget);
+      // Verify Dashboard displays notices, classes, announcements & quick-access buttons
+      expect(find.text('Quick Access'), findsOneWidget);
+      expect(find.text('Announcements'), findsOneWidget);
+      expect(find.text('Upcoming Classes'), findsOneWidget);
+      expect(find.text('Community Notices'), findsOneWidget);
     });
   });
 }

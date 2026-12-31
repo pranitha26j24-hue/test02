@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import 'screens/classes_screen.dart';
+import 'screens/dashboard_screen.dart';
 import 'screens/notices_screen.dart';
 import 'screens/profile_screen.dart';
 import 'screens/translate_screen.dart';
@@ -9,13 +10,14 @@ import 'state/app_state.dart';
 import 'widgets/notilingo_logo.dart';
 import 'widgets/responsive_layout.dart';
 
-/// Adaptive navigation shell:
-/// - Phones (< 720px): polished Bottom NavigationBar with active pills
+/// Adaptive 5-tab navigation shell:
+/// - Phones (< 720px): polished Bottom NavigationBar
 /// - Tablets / Desktop (>= 720px): sleek left NavigationRail with brand emblem
 class AppShell extends StatelessWidget {
   const AppShell({super.key});
 
   static const List<Widget> _screens = [
+    DashboardScreen(),
     NoticesScreen(),
     ClassesScreen(),
     TranslateScreen(),
@@ -50,6 +52,11 @@ class AppShell extends StatelessWidget {
                     child: NotiLingoLogoMark(size: 40),
                   ),
                   destinations: [
+                    const NavigationRailDestination(
+                      icon: Icon(Icons.home_outlined),
+                      selectedIcon: Icon(Icons.home_rounded),
+                      label: Text('Home'),
+                    ),
                     const NavigationRailDestination(
                       icon: Icon(Icons.campaign_outlined),
                       selectedIcon: Icon(Icons.campaign_rounded),
@@ -118,6 +125,11 @@ class AppShell extends StatelessWidget {
           selectedIndex: activeIndex,
           onDestinationSelected: state.setTab,
           destinations: [
+            const NavigationDestination(
+              icon: Icon(Icons.home_outlined),
+              selectedIcon: Icon(Icons.home_rounded),
+              label: 'Home',
+            ),
             const NavigationDestination(
               icon: Icon(Icons.campaign_outlined),
               selectedIcon: Icon(Icons.campaign_rounded),

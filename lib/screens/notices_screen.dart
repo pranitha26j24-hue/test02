@@ -150,8 +150,8 @@ class _NoticesScreenState extends State<NoticesScreen> {
                       unreadCount: (state.notices.length - state.readNoticeIds.length)
                           .clamp(0, state.notices.length),
                       classCount: state.confirmedClassCount,
-                      onQuickTranslate: () => state.setTab(2),
-                      onOpenClasses: () => state.setTab(1),
+                      onQuickTranslate: () => state.setTab(3),
+                      onOpenClasses: () => state.setTab(2),
                     ),
                     const SizedBox(height: 12),
 
