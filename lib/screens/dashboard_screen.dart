@@ -203,6 +203,83 @@ class DashboardScreen extends StatelessWidget {
               ],
             ),
 
+            // Notice Categories browse grid
+            const SizedBox(height: 22),
+            _SectionRow(
+              title: 'Notice Categories',
+              subtitle: 'Organized for quick browsing',
+            ),
+            const SizedBox(height: 10),
+            GridView.builder(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              itemCount: NoticeCategory.values.length,
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: isWide ? 3 : 2,
+                crossAxisSpacing: 10,
+                mainAxisSpacing: 10,
+                mainAxisExtent: 68,
+              ),
+              itemBuilder: (context, idx) {
+                final cat = NoticeCategory.values[idx];
+                final count = state.countNoticesByCategory(cat);
+                return Material(
+                  color: scheme.surface,
+                  borderRadius: BorderRadius.circular(16),
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(16),
+                    onTap: () => state.openNoticesForCategory(cat),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 10,
+                      ),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(color: scheme.outline),
+                        boxShadow: AppColors.softShadow(scheme.brightness),
+                      ),
+                      child: Row(
+                        children: [
+                          TintedIconBox(
+                            icon: cat.icon,
+                            color: cat.color,
+                            size: 38,
+                            iconSize: 19,
+                            radius: 11,
+                          ),
+                          const SizedBox(width: 9),
+                          Expanded(
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  cat.shortLabel,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: textTheme.titleSmall?.copyWith(
+                                    fontWeight: FontWeight.w800,
+                                    fontSize: 12.5,
+                                  ),
+                                ),
+                                Text(
+                                  '$count ${count == 1 ? 'notice' : 'notices'}',
+                                  style: textTheme.bodySmall?.copyWith(
+                                    fontSize: 11,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
+
             // Pinned Announcements section
             if (announcements.isNotEmpty) ...[
               const SizedBox(height: 22),

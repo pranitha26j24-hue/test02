@@ -82,7 +82,7 @@ class _NoticeCardState extends State<NoticeCard> {
                       Row(
                         children: [
                           StatusPill(
-                            label: notice.category.label,
+                            label: notice.category.shortLabel,
                             foreground: notice.category.color,
                             background: scheme.brightness == Brightness.dark
                                 ? notice.category.color.withValues(alpha: 0.2)

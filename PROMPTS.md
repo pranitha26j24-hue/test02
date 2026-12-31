@@ -253,3 +253,24 @@ Implemented an **Admin Upload Center** enabling administrators to upload verifie
 - Built `showAdminUploadNoticeSheet` (`lib/widgets/admin_upload_notice_sheet.dart`) with a `Text / Image / PDF` format switcher, file metadata inputs, sample flyer image & sample PDF circular presets, issuer authority, category/priority/area/language selectors, and automatic 12-language summaries.
 - Added `isAdminMode` state in `AppState`, **Administrator Mode** & **Upload Community Notice** controls in `ProfileScreen`, upload icon in `NoticesScreen`, and **Admin Upload** quick-access button in `DashboardScreen`.
 - Displayed attachment badges (`Image` / `PDF`) on `NoticeCard` and a dedicated `_AttachmentPreviewCard` with copyable file reference in `NoticeDetailScreen`.
+
+---
+
+## Prompt 13 — Notice Categories
+
+- **Author / GitHub Username:** `pranitha26j24-hue`
+- **Repository:** `https://github.com/pranitha26j24-hue/test02`
+- **Date:** 2026-12-31
+
+### Prompt Text
+
+> `13 – Notice Categories`
+> `Organize notices into education, health, employment, events, government announcements and community activities.`
+
+### Outcome Summary
+
+Reorganized **NotiLingo** community notices into the 6 structured categories with live counts and cross-screen filtering:
+- Updated `NoticeCategory` (`lib/models/notice.dart`) to **Education**, **Health**, **Employment**, **Events**, **Government Announcements**, and **Community Activities**, with backward-compatible `fromName(...)` mapping for previously saved notices (`utilities`, `transit`, `waste` → `government`; `safety` → `community`).
+- Updated seed data (`lib/data/seed_notices.dart`) so every single category has a rich multilingual notice (including a PDF circular for Government Announcements and an image flyer poster for Health).
+- Added a **Notice Categories** browse grid on `DashboardScreen` with live notice counts that open `NoticesScreen` pre-filtered to the tapped category (`AppState.openNoticesForCategory(...)`), and added category counts to filter chips in `NoticesScreen`.
+- Added unit tests in `test/notilingo_test.dart` verifying all 6 categories, seed distribution, and legacy mapping.

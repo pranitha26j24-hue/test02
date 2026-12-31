@@ -37,6 +37,7 @@ class AppState extends ChangeNotifier {
   bool _isAdminMode = false;
   UserProfile _profile = const UserProfile();
   String _selectedNeighbourhoodFilter = Neighbourhoods.all;
+  NoticeCategory? _selectedNoticeCategory;
   bool _isHydrated = false;
   int _activeTabIndex = 0;
 
@@ -47,7 +48,11 @@ class AppState extends ChangeNotifier {
   UserProfile get profile => _profile;
   AppLanguage get preferredLanguage => _profile.preferredLanguage;
   String get selectedNeighbourhoodFilter => _selectedNeighbourhoodFilter;
+  NoticeCategory? get selectedNoticeCategory => _selectedNoticeCategory;
   TranslatorService get translator => _translator;
+
+  int countNoticesByCategory(NoticeCategory category) =>
+      _notices.where((n) => n.category == category).length;
 
   List<CommunityNotice> get notices => List.unmodifiable(_notices);
   List<CommunityClass> get classes => List.unmodifiable(_classes);
@@ -215,6 +220,18 @@ class AppState extends ChangeNotifier {
   void setNeighbourhoodFilter(String area) {
     if (_selectedNeighbourhoodFilter == area) return;
     _selectedNeighbourhoodFilter = area;
+    notifyListeners();
+  }
+
+  void setNoticeCategoryFilter(NoticeCategory? category) {
+    if (_selectedNoticeCategory == category) return;
+    _selectedNoticeCategory = category;
+    notifyListeners();
+  }
+
+  void openNoticesForCategory(NoticeCategory category) {
+    _selectedNoticeCategory = category;
+    _activeTabIndex = 1;
     notifyListeners();
   }
 

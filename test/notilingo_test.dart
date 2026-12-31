@@ -184,7 +184,7 @@ void main() {
       final created = state.postNotice(
         title: 'Overhead Tank Cleaning',
         body: 'Water tank cleaning tomorrow morning at 8:00 AM.',
-        category: NoticeCategory.utilities,
+        category: NoticeCategory.government,
         urgency: NoticeUrgency.urgent,
         neighbourhood: 'Green Park',
         sourceLanguage: AppLanguage.en,
@@ -204,7 +204,7 @@ void main() {
       final created = state.postNotice(
         title: 'Ward Water Tank Schedule PDF',
         body: 'Official 3-page PDF circular with tank cleaning dates.',
-        category: NoticeCategory.utilities,
+        category: NoticeCategory.government,
         urgency: NoticeUrgency.important,
         neighbourhood: 'Oakwood East',
         sourceLanguage: AppLanguage.en,
@@ -226,6 +226,26 @@ void main() {
       expect(created.attachment?.type, NoticeAttachmentType.pdf);
       expect(created.attachment?.fileName, 'water_schedule.pdf');
       expect(created.attachment?.pageCount, 3);
+    });
+
+    test('organizes notices across all 6 required categories with legacy mapping', () {
+      final state = _makeTestState();
+      expect(
+        NoticeCategory.values.map((c) => c.label).toList(),
+        [
+          'Education',
+          'Health',
+          'Employment',
+          'Events',
+          'Government Announcements',
+          'Community Activities',
+        ],
+      );
+      for (final cat in NoticeCategory.values) {
+        expect(state.countNoticesByCategory(cat), greaterThanOrEqualTo(1));
+      }
+      expect(NoticeCategory.fromName('utilities'), NoticeCategory.government);
+      expect(NoticeCategory.fromName('safety'), NoticeCategory.community);
     });
   });
 

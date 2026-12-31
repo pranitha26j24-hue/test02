@@ -24,7 +24,6 @@ class NoticesScreen extends StatefulWidget {
 
 class _NoticesScreenState extends State<NoticesScreen> {
   final _searchController = TextEditingController();
-  NoticeCategory? _selectedCategory;
   bool _savedOnly = false;
 
   @override
@@ -43,9 +42,10 @@ class _NoticesScreenState extends State<NoticesScreen> {
     final isWide = ResponsiveLayout.isTablet(context);
     final hPad = ResponsiveLayout.pageHorizontalPadding(context);
 
+    final selectedCategory = state.selectedNoticeCategory;
     final filteredNotices = state.notices.where((notice) {
       if (_savedOnly && !state.isBookmarked(notice.id)) return false;
-      if (_selectedCategory != null && notice.category != _selectedCategory) {
+      if (selectedCategory != null && notice.category != selectedCategory) {
         return false;
       }
       if (state.selectedNeighbourhoodFilter != Neighbourhoods.all &&
@@ -70,7 +70,7 @@ class _NoticesScreenState extends State<NoticesScreen> {
       return true;
     }).toList();
 
-    final pinnedUrgent = query.isEmpty && _selectedCategory == null && !_savedOnly
+    final pinnedUrgent = query.isEmpty && selectedCategory == null && !_savedOnly
         ? state.pinnedUrgentNotice
         : null;
     final firstName = state.profile.displayName.trim().split(' ').first;
@@ -275,35 +275,37 @@ class _NoticesScreenState extends State<NoticesScreen> {
                         children: [
                           _FilterChipItem(
                             label: 'All',
-                            selected: _selectedCategory == null && !_savedOnly,
-                            onTap: () => setState(() {
-                              _selectedCategory = null;
-                              _savedOnly = false;
-                            }),
+                            selected: selectedCategory == null && !_savedOnly,
+                            onTap: () {
+                              state.setNoticeCategoryFilter(null);
+                              setState(() => _savedOnly = false);
+                            },
                           ),
                           const SizedBox(width: 6),
                           _FilterChipItem(
                             label: 'Saved (${state.bookmarkedNoticeIds.length})',
                             icon: Icons.bookmark_rounded,
                             selected: _savedOnly,
-                            onTap: () => setState(() {
-                              _savedOnly = !_savedOnly;
-                              if (_savedOnly) _selectedCategory = null;
-                            }),
+                            onTap: () {
+                              setState(() => _savedOnly = !_savedOnly);
+                              if (_savedOnly) state.setNoticeCategoryFilter(null);
+                            },
                           ),
                           const SizedBox(width: 6),
                           ...NoticeCategory.values.map(
                             (cat) => Padding(
                               padding: const EdgeInsets.only(right: 6),
                               child: _FilterChipItem(
-                                label: cat.label,
+                                label:
+                                    '${cat.shortLabel} (${state.countNoticesByCategory(cat)})',
                                 icon: cat.icon,
-                                selected: _selectedCategory == cat,
-                                onTap: () => setState(() {
-                                  _savedOnly = false;
-                                  _selectedCategory =
-                                      _selectedCategory == cat ? null : cat;
-                                }),
+                                selected: selectedCategory == cat,
+                                onTap: () {
+                                  setState(() => _savedOnly = false);
+                                  state.setNoticeCategoryFilter(
+                                    selectedCategory == cat ? null : cat,
+                                  );
+                                },
                               ),
                             ),
                           ),
@@ -358,10 +360,8 @@ class _NoticesScreenState extends State<NoticesScreen> {
                   onAction: () {
                     _searchController.clear();
                     state.setNeighbourhoodFilter(Neighbourhoods.all);
-                    setState(() {
-                      _selectedCategory = null;
-                      _savedOnly = false;
-                    });
+                    state.setNoticeCategoryFilter(null);
+                    setState(() => _savedOnly = false);
                   },
                 ),
               )

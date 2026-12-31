@@ -11,7 +11,7 @@
 ## Key Features
 
 ### 1. Community Notice Translation (`Notices`)
-- Browse verified local alerts across **Utilities, Safety, Health, Events, Transit, and Waste & Clean**.
+- Browse verified local alerts organized across **6 categories**: **Education, Health, Employment, Events, Government Announcements, and Community Activities** (with live counts and quick-browse category grid on the Dashboard).
 - Instant live reading language switching across **12 languages**:
   - **English & Regional (India):** English (`EN`), Tamil (`தமிழ்`), Hindi (`हिन्दी`), Malayalam (`മലയാളം`), Telugu (`తెలుగు`), Kannada (`ಕನ್ನಡ`), Bengali (`বাংলা`), Marathi (`मराठी`).
   - **Global:** Spanish (`Español`), French (`Français`), Chinese (`中文`), and Arabic (`العربية`, with full **RTL** layout).

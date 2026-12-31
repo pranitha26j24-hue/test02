@@ -63,25 +63,85 @@ class NoticeAttachment {
 }
 
 enum NoticeCategory {
-  utilities('Utilities', Icons.water_drop_rounded, AppColors.infoSlate, AppColors.infoSlateSoft),
-  safety('Safety', Icons.shield_rounded, AppColors.urgentCrimson, AppColors.urgentCrimsonSoft),
-  health('Health', Icons.medical_services_rounded, AppColors.successSage, AppColors.successSageSoft),
-  events('Events', Icons.celebration_rounded, AppColors.accentTerracotta, AppColors.accentTerracottaSoft),
-  transit('Transit', Icons.directions_bus_rounded, AppColors.warningAmber, AppColors.warningAmberSoft),
-  waste('Waste & Clean', Icons.recycling_rounded, AppColors.primaryTeal, AppColors.primaryTealSoft);
+  education(
+    'Education',
+    'Education',
+    Icons.school_rounded,
+    AppColors.royalBlue,
+    AppColors.skyBlueSoft,
+  ),
+  health(
+    'Health',
+    'Health',
+    Icons.medical_services_rounded,
+    AppColors.leafGreen,
+    AppColors.mintSoft,
+  ),
+  employment(
+    'Employment',
+    'Employment',
+    Icons.work_rounded,
+    Color(0xFF1D6A8A),
+    Color(0xFFE3F1F6),
+  ),
+  events(
+    'Events',
+    'Events',
+    Icons.celebration_rounded,
+    AppColors.skyBlue,
+    AppColors.skyBlueSoft,
+  ),
+  government(
+    'Government Announcements',
+    'Government',
+    Icons.account_balance_rounded,
+    AppColors.royalBlueDark,
+    Color(0xFFE2ECF6),
+  ),
+  community(
+    'Community Activities',
+    'Community',
+    Icons.groups_rounded,
+    AppColors.leafGreenDark,
+    Color(0xFFE1F2EA),
+  );
 
-  const NoticeCategory(this.label, this.icon, this.color, this.softColor);
+  const NoticeCategory(
+    this.label,
+    this.shortLabel,
+    this.icon,
+    this.color,
+    this.softColor,
+  );
 
   final String label;
+  final String shortLabel;
   final IconData icon;
   final Color color;
   final Color softColor;
 
+  /// Backward-compatible lookup mapping legacy notice tags into the 6 core categories.
   static NoticeCategory fromName(String? value) {
-    return NoticeCategory.values.firstWhere(
-      (c) => c.name == value,
-      orElse: () => NoticeCategory.events,
-    );
+    switch (value) {
+      case 'education':
+        return NoticeCategory.education;
+      case 'health':
+        return NoticeCategory.health;
+      case 'employment':
+        return NoticeCategory.employment;
+      case 'events':
+        return NoticeCategory.events;
+      case 'government':
+      case 'utilities':
+      case 'transit':
+      case 'waste':
+        return NoticeCategory.government;
+      case 'community':
+      case 'safety':
+        return NoticeCategory.community;
+      default:
+        return NoticeCategory.community;
+    }
   }
 }
 
