@@ -11,6 +11,8 @@ import '../widgets/language_chip.dart';
 import '../widgets/post_notice_sheet.dart';
 import '../widgets/responsive_layout.dart';
 import '../widgets/section_header.dart';
+import '../widgets/speech_readout_bar.dart';
+import '../widgets/voice_input_sheet.dart';
 
 class TranslateScreen extends StatefulWidget {
   const TranslateScreen({super.key});
@@ -107,6 +109,30 @@ class _TranslateScreenState extends State<TranslateScreen> {
                 children: [
                   TextButton.icon(
                     onPressed: () async {
+                      final result = await showVoiceInputSheet(
+                        context: context,
+                        initialLanguage: _explicitSource ?? detectedSource,
+                      );
+                      if (result != null && mounted) {
+                        setState(() {
+                          _inputController.text = result.transcript;
+                          _explicitSource = result.language;
+                        });
+                        _runTranslation(
+                          state,
+                          result.language == targetLang
+                              ? (result.language == AppLanguage.en
+                                  ? AppLanguage.ta
+                                  : AppLanguage.en)
+                              : targetLang,
+                        );
+                      }
+                    },
+                    icon: const Icon(Icons.mic_rounded, size: 18),
+                    label: const Text('Speak'),
+                  ),
+                  TextButton.icon(
+                    onPressed: () async {
                       final data = await Clipboard.getData('text/plain');
                       final text = data?.text?.trim() ?? '';
                       if (text.isEmpty && context.mounted) {
@@ -193,6 +219,13 @@ class _TranslateScreenState extends State<TranslateScreen> {
                       height: 1.52,
                     ),
                   ),
+                ),
+                const SizedBox(height: 12),
+                SpeechReadoutBar(
+                  speechKey: 'translate-${_latestResult!.id}',
+                  text: _latestResult!.translatedText,
+                  language: _latestResult!.targetLanguage,
+                  label: 'Read translation aloud',
                 ),
                 if (_latestResult!.extractedFacts.isNotEmpty) ...[
                   const SizedBox(height: 12),

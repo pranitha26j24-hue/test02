@@ -34,6 +34,7 @@
 - Quick sample notice chips (`Water Cut`, `Health Camp`, `Street Cleaning`, `Tamil Notice`, `Malayalam`, `Telugu`, `Yoga Class`) for instant testing.
 - Transparent quality badges: **Verified Community Match** vs **Offline Phrase Assist** with extracted key facts (priority, cost, times, phone numbers).
 - Translation history (persisted locally), clipboard Paste/Copy, **Share Notice** directly to the board, and a 12-language **Community Phrasebook**.
+- **Voice Translation (STT & TTS):** Animated **Voice Input** mic sheet (`lib/widgets/voice_input_sheet.dart`) with 12-language dictation & regional speech samples, plus inline **Text-to-Speech** readout bar (`lib/widgets/speech_readout_bar.dart`) with Play/Pause/Stop, progress tracking, and speed control (`0.75×`, `1.0×`, `1.25×`).
 
 ### 4. Accessibility & Profile (`Profile`)
 - Editable member profile and home neighbourhood.

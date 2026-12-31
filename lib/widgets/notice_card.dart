@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 import '../models/app_language.dart';
 import '../models/notice.dart';
+import '../services/voice_service.dart';
 import '../theme/app_theme.dart';
 import 'section_header.dart';
 
@@ -30,7 +32,6 @@ class NoticeCard extends StatefulWidget {
 
 class _NoticeCardState extends State<NoticeCard> {
   bool _showOriginalOverride = false;
-  bool _isReadingAloud = false;
 
   @override
   void didUpdateWidget(covariant NoticeCard oldWidget) {
@@ -231,62 +232,60 @@ class _NoticeCardState extends State<NoticeCard> {
                             ),
                           ),
                           const SizedBox(width: 6),
-                          InkWell(
-                            borderRadius: BorderRadius.circular(999),
-                            onTap: () {
-                              setState(() {
-                                _isReadingAloud = !_isReadingAloud;
-                              });
-                              ScaffoldMessenger.of(context)
-                                ..hideCurrentSnackBar()
-                                ..showSnackBar(
-                                  SnackBar(
-                                    duration: const Duration(seconds: 2),
-                                    content: Text(
-                                      _isReadingAloud
-                                          ? 'Voice preview active (${activeLang.nativeName})'
-                                          : 'Voice preview stopped',
-                                    ),
-                                  ),
-                                );
-                            },
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 8,
-                                vertical: 4,
-                              ),
-                              decoration: BoxDecoration(
-                                color: _isReadingAloud
-                                    ? scheme.primaryContainer
-                                    : scheme.surfaceContainerHighest,
+                          Builder(
+                            builder: (context) {
+                              final voice = context.watch<VoiceService>();
+                              final speechKey =
+                                  'card-${notice.id}-${activeLang.code}';
+                              final isPlaying = voice.isSpeakingFor(speechKey);
+                              return InkWell(
                                 borderRadius: BorderRadius.circular(999),
-                              ),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Icon(
-                                    _isReadingAloud
-                                        ? Icons.graphic_eq_rounded
-                                        : Icons.volume_up_outlined,
-                                    size: 14,
-                                    color: _isReadingAloud
-                                        ? scheme.primary
-                                        : scheme.onSurfaceVariant,
+                                onTap: () {
+                                  voice.toggleSpeak(
+                                    key: speechKey,
+                                    text: '${content.title}. ${content.summary}',
+                                    language: activeLang,
+                                  );
+                                },
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 8,
+                                    vertical: 4,
                                   ),
-                                  const SizedBox(width: 3),
-                                  Text(
-                                    _isReadingAloud ? 'Playing' : 'Listen',
-                                    style: TextStyle(
-                                      fontSize: 11,
-                                      fontWeight: FontWeight.w700,
-                                      color: _isReadingAloud
-                                          ? scheme.primary
-                                          : scheme.onSurfaceVariant,
-                                    ),
+                                  decoration: BoxDecoration(
+                                    color: isPlaying
+                                        ? scheme.secondaryContainer
+                                        : scheme.surfaceContainerHighest,
+                                    borderRadius: BorderRadius.circular(999),
                                   ),
-                                ],
-                              ),
-                            ),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Icon(
+                                        isPlaying
+                                            ? Icons.pause_rounded
+                                            : Icons.volume_up_outlined,
+                                        size: 14,
+                                        color: isPlaying
+                                            ? AppColors.leafGreen
+                                            : scheme.onSurfaceVariant,
+                                      ),
+                                      const SizedBox(width: 3),
+                                      Text(
+                                        isPlaying ? 'Pause' : 'Listen',
+                                        style: TextStyle(
+                                          fontSize: 11,
+                                          fontWeight: FontWeight.w700,
+                                          color: isPlaying
+                                              ? AppColors.leafGreen
+                                              : scheme.onSurfaceVariant,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              );
+                            },
                           ),
                           if (widget.isRead) ...[
                             const SizedBox(width: 6),

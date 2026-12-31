@@ -212,3 +212,24 @@ Upgraded **NotiLingo** notice translation so any community notice converts seaml
 - Added a one-tap **12-language quick conversion bar** in `NoticeDetailScreen` (`lib/screens/notice_detail_screen.dart`) and a **Convert a community notice** strip in `TranslateScreen` (`lib/screens/translate_screen.dart`).
 - Added Malayalam & Telugu sample prompts and complete 12-language translations for every entry in `lib/data/phrasebook_data.dart`.
 - Added unit & widget tests in `test/notilingo_test.dart` covering regional script detection, dynamic Malayalam/Telugu notice conversion, and the notice detail language bar.
+
+---
+
+## Prompt 11 — Voice Translation
+
+- **Author / GitHub Username:** `pranitha26j24-hue`
+- **Repository:** `https://github.com/pranitha26j24-hue/test02`
+- **Date:** 2026-12-31
+
+### Prompt Text
+
+> `11 – Voice Translation`
+> `Add voice input and text-to-speech functionality to help users understand translated notices.`
+
+### Outcome Summary
+
+Added end-to-end **Voice Input** and **Text-to-Speech (TTS)** controls to help residents listen to and dictate translated community notices:
+- Built `VoiceService` (`lib/services/voice_service.dart`) providing cross-platform TTS playback state (`idle`, `speaking`, `paused`), adjustable speed (`0.75×`, `1.0×`, `1.25×`), live reading progress, and highlighted spoken snippet readout.
+- Built `SpeechReadoutBar` (`lib/widgets/speech_readout_bar.dart`) embedded inside `NoticeDetailScreen` and `TranslateScreen`, and upgraded `NoticeCard` **Listen** buttons to use live `VoiceService` state.
+- Built `VoiceInputSheet` (`lib/widgets/voice_input_sheet.dart`) featuring an animated pulsing microphone & waveform, 12-language selector, regional spoken presets (English, Tamil, Hindi, Malayalam, Telugu), editable live transcript, and one-tap **Translate Speech** directly into `TranslateScreen`.
+- Wired `VoiceService` globally via `MultiProvider` in `lib/main.dart` and added unit/widget tests in `test/notilingo_test.dart`.

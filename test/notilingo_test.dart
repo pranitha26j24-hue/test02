@@ -6,6 +6,7 @@ import 'package:notilingo/models/community_class.dart';
 import 'package:notilingo/models/notice.dart';
 import 'package:notilingo/services/storage_service.dart';
 import 'package:notilingo/services/translator_service.dart';
+import 'package:notilingo/services/voice_service.dart';
 import 'package:notilingo/screens/login_screen.dart';
 import 'package:notilingo/screens/onboarding_screen.dart';
 import 'package:notilingo/screens/signup_screen.dart';
@@ -107,6 +108,33 @@ void main() {
       final teVersion = waterNotice.translationFor(AppLanguage.te);
       expect(teVersion.body, isNot(waterNotice.originalTranslation.body));
       expect(teVersion.body, contains('అనువదించబడిన'));
+    });
+  });
+
+  group('VoiceService', () {
+    test('toggles speaking/paused, cycles speed, and stops cleanly', () {
+      final voice = VoiceService();
+      voice.toggleSpeak(
+        key: 'n1',
+        text: 'Water supply will stop tomorrow morning at 9 AM.',
+        language: AppLanguage.en,
+      );
+      expect(voice.isSpeakingFor('n1'), isTrue);
+      expect(voice.rateLabel, '1.0×');
+
+      voice.cycleSpeechRate();
+      expect(voice.rateLabel, '1.25×');
+
+      voice.toggleSpeak(
+        key: 'n1',
+        text: 'Water supply will stop tomorrow morning at 9 AM.',
+        language: AppLanguage.en,
+      );
+      expect(voice.isPaused, isTrue);
+
+      voice.stop();
+      expect(voice.status, SpeechStatus.idle);
+      voice.dispose();
     });
   });
 

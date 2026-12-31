@@ -9,6 +9,7 @@ import '../theme/app_theme.dart';
 import '../widgets/language_chip.dart';
 import '../widgets/responsive_layout.dart';
 import '../widgets/section_header.dart';
+import '../widgets/speech_readout_bar.dart';
 
 enum _DetailViewMode { translated, original, compare }
 
@@ -151,6 +152,15 @@ class _NoticeDetailScreenState extends State<NoticeDetailScreen> {
                 );
               },
             ),
+          ),
+          const SizedBox(height: 12),
+
+          // Text-to-Speech (TTS) audio readout bar
+          SpeechReadoutBar(
+            speechKey: 'notice-detail-${notice.id}-${targetLang.code}',
+            text: '${translated.title}. ${translated.body} ${translated.actionNeeded}',
+            language: targetLang,
+            label: 'Listen to translated notice',
           ),
           const SizedBox(height: 12),
 

@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import 'app_shell.dart';
 import 'screens/splash_screen.dart';
 import 'screens/welcome_screen.dart';
+import 'services/voice_service.dart';
 import 'state/app_state.dart';
 import 'theme/app_theme.dart';
 
@@ -20,33 +21,40 @@ class NotiLingoApp extends StatelessWidget {
   const NotiLingoApp({
     super.key,
     this.state,
+    this.voiceService,
     this.showSplash = true,
     this.showWelcome = true,
   });
 
   final AppState? state;
+  final VoiceService? voiceService;
   final bool showSplash;
   final bool showWelcome;
 
   @override
   Widget build(BuildContext context) {
     final providedState = state;
-    if (providedState != null) {
-      return ChangeNotifierProvider<AppState>.value(
-        value: providedState,
-        child: _NotiLingoMaterialApp(
-          showSplash: showSplash,
-          showWelcome: showWelcome,
-        ),
-      );
-    }
+    final providedVoice = voiceService;
 
-    return ChangeNotifierProvider<AppState>(
-      create: (_) {
-        final s = AppState();
-        unawaited(s.hydrate());
-        return s;
-      },
+    return MultiProvider(
+      providers: [
+        if (providedState != null)
+          ChangeNotifierProvider<AppState>.value(value: providedState)
+        else
+          ChangeNotifierProvider<AppState>(
+            create: (_) {
+              final s = AppState();
+              unawaited(s.hydrate());
+              return s;
+            },
+          ),
+        if (providedVoice != null)
+          ChangeNotifierProvider<VoiceService>.value(value: providedVoice)
+        else
+          ChangeNotifierProvider<VoiceService>(
+            create: (_) => VoiceService(),
+          ),
+      ],
       child: _NotiLingoMaterialApp(
         showSplash: showSplash,
         showWelcome: showWelcome,
