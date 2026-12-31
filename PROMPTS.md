@@ -42,3 +42,24 @@ Designed and integrated a cohesive **Blue, White & Green** brand system across *
 - Added a resolution-independent Flutter vector `NotiLingoLogoMark` & two-tone `NotiLingoWordmark` widget (`lib/widgets/notilingo_logo.dart`).
 - Re-themed the entire Material 3 light & dark UI (`lib/theme/app_theme.dart`) to Civic Royal Blue (`#145DA0`), Sky Bridge Blue (`#2E8BC0`), Pure White (`#FFFFFF` / `#F4F8FB`), and Community Leaf Green (`#1F8A5B`), harmonized category colors, and added a brand identity card in Profile.
 - Published complete brand guidelines in [`BRANDING.md`](./BRANDING.md) and updated [`README.md`](./README.md).
+
+---
+
+## Prompt 3 — UI/UX Design
+
+- **Author / GitHub Username:** `pranitha26j24-hue`
+- **Repository:** `https://github.com/pranitha26j24-hue/test02`
+- **Date:** 2026-12-31
+
+### Prompt Text
+
+> `3 . UI/UX Design: Create a modern, attractive, responsive and user-friendly mobile application interface. push and commit in username pranitha26j24-hue repository :github.com/pranitha26j24-hue/test02`
+
+### Outcome Summary
+
+Upgraded **NotiLingo** with a modern, cohesive, responsive, and user-friendly UI/UX across phone, tablet, and desktop web viewports:
+- **Adaptive Navigation Shell** (`lib/app_shell.dart`): polished bottom `NavigationBar` on phones (`< 720px`) that smoothly adapts to a left `NavigationRail` with brand emblem on tablets & desktop (`>= 720px`).
+- **Responsive Layout Utilities** (`lib/widgets/responsive_layout.dart`): `ResponsiveLayout` breakpoints, `ResponsiveCenter` max-width containers, and `TintedIconBox` menu tiles.
+- **Interactive Welcome Tour** (`lib/screens/onboarding_screen.dart`): 3-step swipeable onboarding introducing Community Notices, Local Classes, and live preferred language selection — accessible anytime from the Notices header or Profile.
+- **Elevated Notices & Classes Screens**: added a welcoming Blue-to-Green gradient hero card on Notices with quick actions, animated filter chips, interactive stat tiles on Classes, and responsive 2-column grids on wider screens.
+- **Side-by-Side Translator & Refined Profile**: responsive 2-column input/output translation workspace and phrasebook grid on wide viewports, elevated rounded card hierarchy, soft brand-tinted shadows, `SegmentedButton` styling, and smooth platform page transitions in `lib/theme/app_theme.dart`.

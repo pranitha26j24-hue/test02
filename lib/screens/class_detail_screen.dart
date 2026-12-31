@@ -7,6 +7,7 @@ import '../theme/app_theme.dart';
 import '../widgets/language_chip.dart';
 import '../widgets/register_class_sheet.dart';
 import '../widgets/registration_pass_sheet.dart';
+import '../widgets/responsive_layout.dart';
 import '../widgets/section_header.dart';
 
 class ClassDetailScreen extends StatelessWidget {
@@ -153,8 +154,10 @@ class ClassDetailScreen extends StatelessWidget {
           ),
         ),
       ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
+      body: ResponsiveCenter(
+        maxWidth: 780,
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
         children: [
           // Hero category header card
           Container(
@@ -372,6 +375,7 @@ class ClassDetailScreen extends StatelessWidget {
             ),
           ),
         ],
+        ),
       ),
     );
   }

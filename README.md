@@ -36,7 +36,13 @@
 - Editable member profile and home neighbourhood.
 - Live **Reading Text Size** (`Normal` / `Large` / `XL`) scaling across the entire app.
 - **Light / Dark / System** Material 3 themes.
-- Quick access to **My Class Registrations**, **Saved Notices**, and **Reset Demo Data**.
+- Quick access to **My Class Registrations**, **Saved Notices**, **Replay Welcome Tour**, and **Reset Demo Data**.
+
+### 5. Responsive UI/UX Design
+- **Adaptive Navigation:** Bottom `NavigationBar` on phones (`< 720px`) and left `NavigationRail` on tablets & desktop web (`>= 720px`).
+- **Responsive Grids & Centering:** 2-column card grids on Notices, Classes, Translator workspace, and Phrasebook for larger viewports with comfortable max-width reading containers.
+- **Interactive App Tour:** 3-step swipeable walkthrough with instant reading language selection (`lib/screens/onboarding_screen.dart`).
+- **Refined Visual Hierarchy:** Soft brand-tinted shadows, rounded 20–22px card surfaces, `TintedIconBox` grouped menu items, animated filter pills, welcoming hero quick-actions banner, and smooth platform page transitions.
 
 ## Tech Stack & Architecture
 

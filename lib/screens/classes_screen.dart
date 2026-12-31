@@ -10,6 +10,7 @@ import '../widgets/host_class_sheet.dart';
 import '../widgets/language_chip.dart';
 import '../widgets/register_class_sheet.dart';
 import '../widgets/registration_pass_sheet.dart';
+import '../widgets/responsive_layout.dart';
 import '../widgets/section_header.dart';
 import 'class_detail_screen.dart';
 
@@ -40,6 +41,8 @@ class _ClassesScreenState extends State<ClassesScreen> {
     final textTheme = Theme.of(context).textTheme;
     final lang = state.preferredLanguage;
     final query = _searchController.text.trim().toLowerCase();
+    final isWide = ResponsiveLayout.isTablet(context);
+    final hPad = ResponsiveLayout.pageHorizontalPadding(context);
 
     final filtered = state.classes.where((cls) {
       final reg = state.registrationFor(cls.id);
@@ -77,10 +80,11 @@ class _ClassesScreenState extends State<ClassesScreen> {
 
     return Scaffold(
       appBar: AppBar(
+        titleSpacing: hPad.left,
         title: const Text('Neighbourhood Classes'),
         actions: [
           Padding(
-            padding: const EdgeInsets.only(right: 12),
+            padding: EdgeInsets.only(right: hPad.right),
             child: LanguageChip(
               selected: lang,
               onSelected: state.setPreferredLanguage,
@@ -97,181 +101,233 @@ class _ClassesScreenState extends State<ClassesScreen> {
           );
           if (created != null && context.mounted) {
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Your class is now open for registration')),
+              const SnackBar(
+                content: Text('Your class is now open for registration'),
+              ),
             );
           }
         },
         icon: const Icon(Icons.add_rounded),
         label: const Text('Host Class'),
       ),
-      body: CustomScrollView(
-        slivers: [
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 4, 16, 10),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // Summary stat strip
-                  Row(
-                    children: [
-                      StatTile(
-                        value: '${state.classes.length}',
-                        label: 'Open Classes',
-                        icon: Icons.school_outlined,
-                        tint: scheme.primary,
-                      ),
-                      const SizedBox(width: 8),
-                      StatTile(
-                        value: '${state.confirmedClassCount}',
-                        label: 'Registered',
-                        icon: Icons.check_circle_outline_rounded,
-                        tint: AppColors.successSage,
-                      ),
-                      const SizedBox(width: 8),
-                      StatTile(
-                        value: '${state.waitlistedClassCount}',
-                        label: 'Waitlisted',
-                        icon: Icons.hourglass_empty_rounded,
-                        tint: AppColors.warningAmber,
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 12),
-
-                  // Search bar
-                  TextField(
-                    controller: _searchController,
-                    onChanged: (_) => setState(() {}),
-                    decoration: InputDecoration(
-                      hintText: 'Search classes, skills, or instructors...',
-                      prefixIcon: const Icon(Icons.search_rounded, size: 20),
-                      suffixIcon: query.isNotEmpty
-                          ? IconButton(
-                              onPressed: () {
-                                _searchController.clear();
-                                setState(() {});
-                              },
-                              icon: const Icon(Icons.clear_rounded, size: 18),
-                            )
-                          : null,
-                      contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 14,
-                        vertical: 11,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-
-                  // All / Registered / Waitlist segmented toggle
-                  SegmentedButton<_ClassFeedMode>(
-                    segments: const [
-                      ButtonSegment(
-                        value: _ClassFeedMode.all,
-                        label: Text('All'),
-                      ),
-                      ButtonSegment(
-                        value: _ClassFeedMode.registered,
-                        label: Text('Registered'),
-                      ),
-                      ButtonSegment(
-                        value: _ClassFeedMode.waitlist,
-                        label: Text('Waitlist'),
-                      ),
-                    ],
-                    selected: {_mode},
-                    onSelectionChanged: (sel) {
-                      setState(() => _mode = sel.first);
-                    },
-                  ),
-                  const SizedBox(height: 10),
-
-                  // Category chips
-                  SizedBox(
-                    height: 36,
-                    child: ListView(
-                      scrollDirection: Axis.horizontal,
+      body: ResponsiveCenter(
+        child: CustomScrollView(
+          slivers: [
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(hPad.left, 4, hPad.right, 10),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Interactive summary stat strip
+                    Row(
                       children: [
-                        _CatChip(
-                          label: 'All Topics',
-                          selected: _selectedCategory == null,
-                          onTap: () => setState(() => _selectedCategory = null),
+                        StatTile(
+                          value: '${state.classes.length}',
+                          label: 'Open Classes',
+                          icon: Icons.school_outlined,
+                          tint: scheme.primary,
+                          onTap: () =>
+                              setState(() => _mode = _ClassFeedMode.all),
                         ),
-                        const SizedBox(width: 6),
-                        ...ClassCategory.values.map(
-                          (cat) => Padding(
-                            padding: const EdgeInsets.only(right: 6),
-                            child: _CatChip(
-                              label: cat.label,
-                              selected: _selectedCategory == cat,
-                              onTap: () => setState(() {
-                                _selectedCategory =
-                                    _selectedCategory == cat ? null : cat;
-                              }),
-                            ),
-                          ),
+                        const SizedBox(width: 8),
+                        StatTile(
+                          value: '${state.confirmedClassCount}',
+                          label: 'Registered',
+                          icon: Icons.check_circle_outline_rounded,
+                          tint: AppColors.successSage,
+                          onTap: () =>
+                              setState(() => _mode = _ClassFeedMode.registered),
+                        ),
+                        const SizedBox(width: 8),
+                        StatTile(
+                          value: '${state.waitlistedClassCount}',
+                          label: 'Waitlisted',
+                          icon: Icons.hourglass_empty_rounded,
+                          tint: AppColors.warningAmber,
+                          onTap: () =>
+                              setState(() => _mode = _ClassFeedMode.waitlist),
                         ),
                       ],
                     ),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    '${filtered.length} ${filtered.length == 1 ? 'class' : 'classes'} in ${state.selectedNeighbourhoodFilter}',
-                    style: textTheme.bodySmall,
-                  ),
-                ],
-              ),
-            ),
-          ),
-          if (filtered.isEmpty)
-            SliverFillRemaining(
-              hasScrollBody: false,
-              child: EmptyStateCard(
-                icon: Icons.event_busy_outlined,
-                title: 'No classes match this view',
-                message: _mode == _ClassFeedMode.waitlist
-                    ? 'You have no waitlisted classes right now.'
-                    : 'Clear filters to browse all free and low-cost community workshops.',
-                actionLabel: 'Show all classes',
-                onAction: () {
-                  _searchController.clear();
-                  state.setNeighbourhoodFilter(Neighbourhoods.all);
-                  setState(() {
-                    _mode = _ClassFeedMode.all;
-                    _selectedCategory = null;
-                  });
-                },
-              ),
-            )
-          else
-            SliverPadding(
-              padding: const EdgeInsets.fromLTRB(16, 4, 16, 92),
-              sliver: SliverList.separated(
-                itemCount: filtered.length,
-                separatorBuilder: (_, _) => const SizedBox(height: 12),
-                itemBuilder: (context, index) {
-                  final cls = filtered[index];
-                  final reg = state.registrationFor(cls.id);
-                  return ClassCard(
-                    communityClass: cls,
-                    preferredLanguage: lang,
-                    registration: reg,
-                    onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => ClassDetailScreen(classId: cls.id),
+                    const SizedBox(height: 12),
+
+                    // Search bar
+                    TextField(
+                      controller: _searchController,
+                      onChanged: (_) => setState(() {}),
+                      decoration: InputDecoration(
+                        hintText: 'Search classes, skills, or instructors...',
+                        prefixIcon: const Icon(Icons.search_rounded, size: 20),
+                        suffixIcon: query.isNotEmpty
+                            ? IconButton(
+                                onPressed: () {
+                                  _searchController.clear();
+                                  setState(() {});
+                                },
+                                icon: const Icon(Icons.clear_rounded, size: 18),
+                              )
+                            : null,
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 12,
+                        ),
                       ),
                     ),
-                    onPrimaryAction: () => _handlePrimaryAction(
-                      context,
-                      state,
-                      cls,
-                      reg,
+                    const SizedBox(height: 12),
+
+                    // All / Registered / Waitlist segmented toggle
+                    SizedBox(
+                      width: double.infinity,
+                      child: SegmentedButton<_ClassFeedMode>(
+                        segments: const [
+                          ButtonSegment(
+                            value: _ClassFeedMode.all,
+                            label: Text('All'),
+                          ),
+                          ButtonSegment(
+                            value: _ClassFeedMode.registered,
+                            label: Text('Registered'),
+                          ),
+                          ButtonSegment(
+                            value: _ClassFeedMode.waitlist,
+                            label: Text('Waitlist'),
+                          ),
+                        ],
+                        selected: {_mode},
+                        onSelectionChanged: (sel) {
+                          setState(() => _mode = sel.first);
+                        },
+                      ),
                     ),
-                  );
-                },
+                    const SizedBox(height: 10),
+
+                    // Category chips
+                    SizedBox(
+                      height: 36,
+                      child: ListView(
+                        scrollDirection: Axis.horizontal,
+                        children: [
+                          _CatChip(
+                            label: 'All Topics',
+                            selected: _selectedCategory == null,
+                            onTap: () =>
+                                setState(() => _selectedCategory = null),
+                          ),
+                          const SizedBox(width: 6),
+                          ...ClassCategory.values.map(
+                            (cat) => Padding(
+                              padding: const EdgeInsets.only(right: 6),
+                              child: _CatChip(
+                                label: cat.label,
+                                selected: _selectedCategory == cat,
+                                onTap: () => setState(() {
+                                  _selectedCategory =
+                                      _selectedCategory == cat ? null : cat;
+                                }),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      '${filtered.length} ${filtered.length == 1 ? 'class' : 'classes'} in ${state.selectedNeighbourhoodFilter}',
+                      style: textTheme.bodySmall?.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
-        ],
+            if (filtered.isEmpty)
+              SliverFillRemaining(
+                hasScrollBody: false,
+                child: EmptyStateCard(
+                  icon: Icons.event_busy_outlined,
+                  title: 'No classes match this view',
+                  message: _mode == _ClassFeedMode.waitlist
+                      ? 'You have no waitlisted classes right now.'
+                      : 'Clear filters to browse all free and low-cost community workshops.',
+                  actionLabel: 'Show all classes',
+                  onAction: () {
+                    _searchController.clear();
+                    state.setNeighbourhoodFilter(Neighbourhoods.all);
+                    setState(() {
+                      _mode = _ClassFeedMode.all;
+                      _selectedCategory = null;
+                    });
+                  },
+                ),
+              )
+            else if (isWide)
+              SliverPadding(
+                padding: EdgeInsets.fromLTRB(hPad.left, 4, hPad.right, 96),
+                sliver: SliverGrid(
+                  gridDelegate:
+                      const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    crossAxisSpacing: 14,
+                    mainAxisSpacing: 14,
+                    mainAxisExtent: 268,
+                  ),
+                  delegate: SliverChildBuilderDelegate(
+                    (context, index) {
+                      final cls = filtered[index];
+                      final reg = state.registrationFor(cls.id);
+                      return ClassCard(
+                        communityClass: cls,
+                        preferredLanguage: lang,
+                        registration: reg,
+                        onTap: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => ClassDetailScreen(classId: cls.id),
+                          ),
+                        ),
+                        onPrimaryAction: () => _handlePrimaryAction(
+                          context,
+                          state,
+                          cls,
+                          reg,
+                        ),
+                      );
+                    },
+                    childCount: filtered.length,
+                  ),
+                ),
+              )
+            else
+              SliverPadding(
+                padding: EdgeInsets.fromLTRB(hPad.left, 4, hPad.right, 96),
+                sliver: SliverList.separated(
+                  itemCount: filtered.length,
+                  separatorBuilder: (_, _) => const SizedBox(height: 12),
+                  itemBuilder: (context, index) {
+                    final cls = filtered[index];
+                    final reg = state.registrationFor(cls.id);
+                    return ClassCard(
+                      communityClass: cls,
+                      preferredLanguage: lang,
+                      registration: reg,
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => ClassDetailScreen(classId: cls.id),
+                        ),
+                      ),
+                      onPrimaryAction: () => _handlePrimaryAction(
+                        context,
+                        state,
+                        cls,
+                        reg,
+                      ),
+                    );
+                  },
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }
@@ -291,7 +347,9 @@ class _ClassesScreenState extends State<ClassesScreen> {
         onCancel: () {
           state.cancelRegistration(cls.id);
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Registration cancelled — seat released')),
+            const SnackBar(
+              content: Text('Registration cancelled — seat released'),
+            ),
           );
         },
       );
@@ -312,7 +370,9 @@ class _ClassesScreenState extends State<ClassesScreen> {
         onCancel: () {
           state.cancelRegistration(cls.id);
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Registration cancelled — seat released')),
+            const SnackBar(
+              content: Text('Registration cancelled — seat released'),
+            ),
           );
         },
       );
@@ -334,22 +394,29 @@ class _CatChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    return Material(
-      color: selected ? scheme.primary : scheme.surface,
-      shape: StadiumBorder(
-        side: BorderSide(color: selected ? scheme.primary : scheme.outline),
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 180),
+      curve: Curves.easeOutCubic,
+      decoration: ShapeDecoration(
+        color: selected ? scheme.primary : scheme.surface,
+        shape: StadiumBorder(
+          side: BorderSide(color: selected ? scheme.primary : scheme.outline),
+        ),
       ),
-      child: InkWell(
-        customBorder: const StadiumBorder(),
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-          child: Text(
-            label,
-            style: TextStyle(
-              fontSize: 12.5,
-              fontWeight: FontWeight.w600,
-              color: selected ? scheme.onPrimary : scheme.onSurface,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          customBorder: const StadiumBorder(),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 7),
+            child: Text(
+              label,
+              style: TextStyle(
+                fontSize: 12.5,
+                fontWeight: FontWeight.w700,
+                color: selected ? scheme.onPrimary : scheme.onSurface,
+              ),
             ),
           ),
         ),

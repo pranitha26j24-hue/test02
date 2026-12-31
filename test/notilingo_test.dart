@@ -6,6 +6,7 @@ import 'package:notilingo/models/community_class.dart';
 import 'package:notilingo/models/notice.dart';
 import 'package:notilingo/services/storage_service.dart';
 import 'package:notilingo/services/translator_service.dart';
+import 'package:notilingo/screens/onboarding_screen.dart';
 import 'package:notilingo/widgets/notilingo_logo.dart';
 import 'package:notilingo/state/app_state.dart';
 
@@ -210,6 +211,43 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(state.profile.themeMode, ThemeMode.dark);
+    });
+
+    testWidgets('uses NavigationRail on wide tablet viewport', (tester) async {
+      tester.view.physicalSize = const Size(1024, 768);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+
+      final state = _makeTestState();
+      await tester.pumpWidget(NotiLingoApp(state: state));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(NavigationRail), findsOneWidget);
+      expect(find.byType(NavigationBar), findsNothing);
+    });
+
+    testWidgets('opens interactive welcome tour and switches slides', (tester) async {
+      final state = _makeTestState();
+      await tester.pumpWidget(
+        NotiLingoApp(
+          state: state,
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byTooltip('App tour & tips'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(OnboardingScreen), findsOneWidget);
+      expect(find.text('COMMUNITY NOTICES'), findsOneWidget);
+
+      await tester.tap(find.text('Continue'));
+      await tester.pumpAndSettle();
+      expect(find.text('LOCAL CLASSES'), findsOneWidget);
+
+      await tester.tap(find.text('Continue'));
+      await tester.pumpAndSettle();
+      expect(find.text('Start Exploring'), findsOneWidget);
     });
   });
 }

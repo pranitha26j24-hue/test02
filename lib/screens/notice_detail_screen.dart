@@ -7,6 +7,7 @@ import '../models/notice.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
 import '../widgets/language_chip.dart';
+import '../widgets/responsive_layout.dart';
 import '../widgets/section_header.dart';
 
 enum _DetailViewMode { translated, original, compare }
@@ -81,8 +82,10 @@ class _NoticeDetailScreenState extends State<NoticeDetailScreen> {
           ),
         ],
       ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+      body: ResponsiveCenter(
+        maxWidth: 780,
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
         children: [
           // Category, urgency, language picker row
           Wrap(
@@ -247,6 +250,7 @@ class _NoticeDetailScreenState extends State<NoticeDetailScreen> {
             ],
           ),
         ],
+        ),
       ),
     );
   }
