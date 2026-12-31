@@ -8,6 +8,7 @@ import '../app_shell.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
 import '../widgets/notilingo_logo.dart';
+import 'welcome_screen.dart';
 
 /// Animated NotiLingo launch splash screen featuring the brand logo,
 /// two-tone wordmark, tagline, ambient background rings, and smooth loading bar.
@@ -16,6 +17,7 @@ class SplashScreen extends StatefulWidget {
     super.key,
     this.duration = const Duration(milliseconds: 2200),
     this.isPreview = false,
+    this.showWelcomeAfter = true,
   });
 
   final Duration duration;
@@ -23,6 +25,9 @@ class SplashScreen extends StatefulWidget {
   /// When opened from Profile -> "Preview Splash Screen", taps/completion pop
   /// back instead of replacing the route stack with a fresh [AppShell].
   final bool isPreview;
+
+  /// Routes to [WelcomeScreen] after splash when true, otherwise [AppShell].
+  final bool showWelcomeAfter;
 
   @override
   State<SplashScreen> createState() => _SplashScreenState();
@@ -126,7 +131,7 @@ class _SplashScreenState extends State<SplashScreen>
       PageRouteBuilder<void>(
         transitionDuration: const Duration(milliseconds: 460),
         pageBuilder: (context, animation, secondaryAnimation) =>
-            const AppShell(),
+            widget.showWelcomeAfter ? const WelcomeScreen() : const AppShell(),
         transitionsBuilder: (context, animation, secondaryAnimation, child) {
           final curved = CurvedAnimation(
             parent: animation,

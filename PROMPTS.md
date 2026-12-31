@@ -84,3 +84,24 @@ Created an animated, branded launch **Splash Screen** for **NotiLingo**:
 - Smooth fade & scale transition directly into `AppShell` once loaded, plus a **Preview Splash Screen** option in `Profile` to replay it anytime.
 - Updated Android native launch backgrounds (`launch_background.xml` & `colors.xml`) to `#145DA0` with the centered launcher icon to eliminate white startup flicker.
 - Wired `SplashScreen` as the app entry route in `lib/main.dart` and added widget test coverage in `test/notilingo_test.dart`.
+
+---
+
+## Prompt 5 — Welcome Screen
+
+- **Author / GitHub Username:** `pranitha26j24-hue`
+- **Repository:** `https://github.com/pranitha26j24-hue/test02`
+- **Date:** 2026-12-31
+
+### Prompt Text
+
+> `5 – Welcome Screen`
+> `Create a welcome page explaining the app's purpose with Login and Get Started buttons. push and commit this prompt in username pranitha26j24-hue ,repository:github.com/pranitha26j24-hue/test02`
+
+### Outcome Summary
+
+Built a responsive, welcoming landing experience for **NotiLingo** explaining the app's purpose with both **Get Started** and **Login** actions:
+- Created `lib/screens/welcome_screen.dart` with a live language switcher in the header, Blue-to-Green hero panel (`Understand every notice. Join every class.`), three purpose highlights (Community Notice Translation, Neighbourhood Class Registration, Instant Translator & Phrasebook), primary **Get Started** button, secondary **Login** button, and quick tour shortcut. Adapts into a 2-column hero layout on tablets and desktop web (`>= 720px`).
+- Created `lib/widgets/login_sheet.dart` providing a validated sign-in bottom sheet (email/phone, password with visibility toggle, remember-me checkbox, and **Continue as Guest** option).
+- Connected the launch flow `SplashScreen → WelcomeScreen → AppShell` in `lib/main.dart` and `lib/screens/splash_screen.dart`, and added **View Welcome Page** in `lib/screens/profile_screen.dart`.
+- Added widget tests for the Splash → Welcome transition and Login bottom sheet flow in `test/notilingo_test.dart`.

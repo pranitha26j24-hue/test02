@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 
 import 'app_shell.dart';
 import 'screens/splash_screen.dart';
+import 'screens/welcome_screen.dart';
 import 'state/app_state.dart';
 import 'theme/app_theme.dart';
 
@@ -20,10 +21,12 @@ class NotiLingoApp extends StatelessWidget {
     super.key,
     this.state,
     this.showSplash = true,
+    this.showWelcome = true,
   });
 
   final AppState? state;
   final bool showSplash;
+  final bool showWelcome;
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +34,10 @@ class NotiLingoApp extends StatelessWidget {
     if (providedState != null) {
       return ChangeNotifierProvider<AppState>.value(
         value: providedState,
-        child: _NotiLingoMaterialApp(showSplash: showSplash),
+        child: _NotiLingoMaterialApp(
+          showSplash: showSplash,
+          showWelcome: showWelcome,
+        ),
       );
     }
 
@@ -41,19 +47,30 @@ class NotiLingoApp extends StatelessWidget {
         unawaited(s.hydrate());
         return s;
       },
-      child: _NotiLingoMaterialApp(showSplash: showSplash),
+      child: _NotiLingoMaterialApp(
+        showSplash: showSplash,
+        showWelcome: showWelcome,
+      ),
     );
   }
 }
 
 class _NotiLingoMaterialApp extends StatelessWidget {
-  const _NotiLingoMaterialApp({required this.showSplash});
+  const _NotiLingoMaterialApp({
+    required this.showSplash,
+    required this.showWelcome,
+  });
 
   final bool showSplash;
+  final bool showWelcome;
 
   @override
   Widget build(BuildContext context) {
     final profile = context.watch<AppState>().profile;
+    final Widget entry = showSplash
+        ? SplashScreen(showWelcomeAfter: showWelcome)
+        : (showWelcome ? const WelcomeScreen() : const AppShell());
+
     return MaterialApp(
       title: 'NotiLingo',
       debugShowCheckedModeBanner: false,
@@ -69,7 +86,7 @@ class _NotiLingoMaterialApp extends StatelessWidget {
           child: child ?? const SizedBox.shrink(),
         );
       },
-      home: showSplash ? const SplashScreen() : const AppShell(),
+      home: entry,
     );
   }
 }
