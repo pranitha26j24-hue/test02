@@ -46,6 +46,26 @@ void main() {
         AppLanguage.es,
       );
       expect(
+        translator.detectLanguage('അടിയന്തര അറിയിപ്പ്: കുടിവെള്ള വിതരണം തടസ്സപ്പെടും'),
+        AppLanguage.ml,
+      );
+      expect(
+        translator.detectLanguage('ఉచిత ఆరోగ్య శిబిరం శనివారం'),
+        AppLanguage.te,
+      );
+      expect(
+        translator.detectLanguage('ತುರ್ತು ಸೂಚನೆ: ನೀರು ಪೂರೈಕೆ ಸ್ಥಗಿತ'),
+        AppLanguage.kn,
+      );
+      expect(
+        translator.detectLanguage('জরুরি বিজ্ঞপ্তি: জল সরবরাহ বন্ধ থাকবে'),
+        AppLanguage.bn,
+      );
+      expect(
+        translator.detectLanguage('तात्काळ सूचना: उद्या पाणीपुरवठा बंद आहे'),
+        AppLanguage.mr,
+      );
+      expect(
         translator.detectLanguage('Water supply will stop tomorrow morning.'),
         AppLanguage.en,
       );
@@ -74,6 +94,19 @@ void main() {
       expect(result.qualityLabel, 'Offline Phrase Assist');
       expect(result.translatedText.toLowerCase(), contains('agua'));
       expect(result.extractedFacts, contains('Cost: Free for residents'));
+    });
+
+    test('converts community notice dynamically into Malayalam and Telugu', () {
+      final state = _makeTestState();
+      final waterNotice = state.findNoticeById('notice-water-01')!;
+
+      final mlVersion = waterNotice.translationFor(AppLanguage.ml);
+      expect(mlVersion.body, isNot(waterNotice.originalTranslation.body));
+      expect(mlVersion.body, contains('വിവർത്തനം'));
+
+      final teVersion = waterNotice.translationFor(AppLanguage.te);
+      expect(teVersion.body, isNot(waterNotice.originalTranslation.body));
+      expect(teVersion.body, contains('అనువదించబడిన'));
     });
   });
 

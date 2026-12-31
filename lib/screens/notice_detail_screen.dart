@@ -115,7 +115,44 @@ class _NoticeDetailScreenState extends State<NoticeDetailScreen> {
               ),
             ],
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: 12),
+
+          // Quick one-tap language conversion bar across all 12 languages
+          SizedBox(
+            height: 36,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              itemCount: AppLanguage.values.length,
+              separatorBuilder: (_, _) => const SizedBox(width: 6),
+              itemBuilder: (context, idx) {
+                final lang = AppLanguage.values[idx];
+                final isSelected = lang == targetLang;
+                return ChoiceChip(
+                  label: Text(
+                    '${lang.nativeName} (${lang.shortCode})',
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                      color: isSelected ? scheme.onPrimary : scheme.onSurface,
+                    ),
+                  ),
+                  selected: isSelected,
+                  selectedColor: scheme.primary,
+                  showCheckmark: false,
+                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                  onSelected: (_) {
+                    setState(() {
+                      _overrideLang = lang;
+                      if (_viewMode == _DetailViewMode.original) {
+                        _viewMode = _DetailViewMode.translated;
+                      }
+                    });
+                  },
+                );
+              },
+            ),
+          ),
+          const SizedBox(height: 12),
 
           // View mode switcher: Translated / Original / Compare
           SegmentedButton<_DetailViewMode>(

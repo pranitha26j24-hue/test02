@@ -190,3 +190,25 @@ Expanded **NotiLingo** language selection from 7 to **12 languages** with a sear
 - Updated `AppLanguage` (`lib/models/app_language.dart`) to include **English** (`EN`), **Tamil** (`TA` • தமிழ்), **Hindi** (`HI` • हिन्दी), **Malayalam** (`ML` • മലയാളം), **Telugu** (`TE` • తెలుగు), **Kannada** (`KN` • ಕನ್ನಡ), **Bengali** (`BN` • বাংলা), **Marathi** (`MR` • मराठी), **Spanish** (`ES`), **French** (`FR`), **Chinese** (`ZH`), and **Arabic** (`AR` • RTL), with `regionalLanguages` and `globalLanguages` groupings.
 - Upgraded `showLanguagePickerSheet` (`lib/widgets/language_chip.dart`) into a `DraggableScrollableSheet` with live **search**, **English & Regional Languages** and **More Global Languages** sections, native scripts, and region badges.
 - Updated UI copy across Dashboard, Welcome, Onboarding, Sign Up, Splash, and Post Notice screens to reflect all 12 supported languages.
+
+---
+
+## Prompt 10 — Notice Translation
+
+- **Author / GitHub Username:** `pranitha26j24-hue`
+- **Repository:** `https://github.com/pranitha26j24-hue/test02`
+- **Date:** 2026-12-31
+
+### Prompt Text
+
+> `10 – Notice Translation`
+> `Develop a translation feature that converts community notices into the user's selected language.`
+
+### Outcome Summary
+
+Upgraded **NotiLingo** notice translation so any community notice converts seamlessly into the user's selected language (including all regional Indian languages):
+- Expanded `TranslatorService` (`lib/services/translator_service.dart`) with Unicode script auto-detection for **Malayalam**, **Telugu**, **Kannada**, **Bengali**, and **Marathi vs Hindi** (Devanagari keyword scoring), plus full 12-language verified templates, civic glossary entries, headers, and key-fact extraction.
+- Updated `CommunityNotice.translationFor(lang)` (`lib/models/notice.dart`) to dynamically convert notices into the selected regional language when a pre-authored entry isn't bundled yet instead of falling back silently to English.
+- Added a one-tap **12-language quick conversion bar** in `NoticeDetailScreen` (`lib/screens/notice_detail_screen.dart`) and a **Convert a community notice** strip in `TranslateScreen` (`lib/screens/translate_screen.dart`).
+- Added Malayalam & Telugu sample prompts and complete 12-language translations for every entry in `lib/data/phrasebook_data.dart`.
+- Added unit & widget tests in `test/notilingo_test.dart` covering regional script detection, dynamic Malayalam/Telugu notice conversion, and the notice detail language bar.

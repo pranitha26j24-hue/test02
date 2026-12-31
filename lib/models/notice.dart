@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'app_language.dart';
+import '../services/translator_service.dart';
 import '../theme/app_theme.dart';
 
 enum NoticeCategory {
@@ -137,13 +138,51 @@ class CommunityNotice {
   final bool isPinned;
   final bool isUserPosted;
 
+  static const TranslatorService _translator = TranslatorService();
+
   NoticeTranslation translationFor(AppLanguage lang) {
-    return translations[lang] ??
-        translations[originalLanguage] ??
-        translations[AppLanguage.en]!;
+    final direct = translations[lang];
+    if (direct != null) return direct;
+
+    // Dynamically convert from original/English when a pre-authored regional
+    // translation isn't bundled yet (e.g., Malayalam, Telugu, Kannada, Bengali, Marathi).
+    final base = translations[originalLanguage] ?? translations[AppLanguage.en]!;
+    final sourceLang = translations.containsKey(originalLanguage)
+        ? originalLanguage
+        : AppLanguage.en;
+    if (lang == sourceLang) return base;
+
+    final titleResult = _translator.translate(
+      input: base.title,
+      target: lang,
+      explicitSource: sourceLang,
+    );
+    final bodyResult = _translator.translate(
+      input: base.body,
+      target: lang,
+      explicitSource: sourceLang,
+    );
+    final actionResult = base.actionNeeded.trim().isEmpty
+        ? null
+        : _translator.translate(
+            input: base.actionNeeded,
+            target: lang,
+            explicitSource: sourceLang,
+          );
+
+    return NoticeTranslation(
+      title: titleResult.translatedText,
+      summary: bodyResult.translatedText,
+      body: bodyResult.translatedText,
+      actionNeeded: actionResult?.translatedText ?? base.actionNeeded,
+      qualityLabel: bodyResult.qualityLabel,
+    );
   }
 
-  NoticeTranslation get originalTranslation => translationFor(originalLanguage);
+  bool hasVerifiedTranslation(AppLanguage lang) => translations.containsKey(lang);
+
+  NoticeTranslation get originalTranslation =>
+      translations[originalLanguage] ?? translations[AppLanguage.en]!;
 
   CommunityNotice copyWith({
     Map<AppLanguage, NoticeTranslation>? translations,

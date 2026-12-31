@@ -28,10 +28,12 @@
 - **Host Class** form so residents can list new community sessions.
 
 ### 3. Instant Notice Translator (`Translate`)
-- Auto-detects scripts (Tamil, Devanagari/Hindi, Arabic, Chinese, Spanish, French, English).
-- Quick sample notice chips (`Water Cut`, `Health Camp`, `Street Cleaning`, `Tamil Notice`, `Yoga Class`) for instant testing.
+- Auto-detects scripts across **12 languages**: English, Tamil, Hindi, Malayalam, Telugu, Kannada, Bengali, Marathi, Spanish, French, Chinese, and Arabic (RTL).
+- One-tap **Convert a community notice** strip to translate any posted notice directly into the user's selected language, plus a **12-language quick conversion bar** inside `NoticeDetailScreen`.
+- Dynamic regional conversion fallback inside `CommunityNotice.translationFor(...)` so every notice adapts to Malayalam, Telugu, Kannada, Bengali, Marathi, and all other supported languages.
+- Quick sample notice chips (`Water Cut`, `Health Camp`, `Street Cleaning`, `Tamil Notice`, `Malayalam`, `Telugu`, `Yoga Class`) for instant testing.
 - Transparent quality badges: **Verified Community Match** vs **Offline Phrase Assist** with extracted key facts (priority, cost, times, phone numbers).
-- Translation history (persisted locally), clipboard Paste/Copy, **Share Notice** directly to the board, and a categorized **Community Phrasebook**.
+- Translation history (persisted locally), clipboard Paste/Copy, **Share Notice** directly to the board, and a 12-language **Community Phrasebook**.
 
 ### 4. Accessibility & Profile (`Profile`)
 - Editable member profile and home neighbourhood.

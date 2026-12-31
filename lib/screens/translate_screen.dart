@@ -436,6 +436,63 @@ class _TranslateScreenState extends State<TranslateScreen> {
             ),
             const SizedBox(height: 14),
 
+            // Existing community notice converter strip
+            Row(
+              children: [
+                Text(
+                  'Convert a community notice',
+                  style: textTheme.labelLarge,
+                ),
+                const Spacer(),
+                Text(
+                  '12 languages',
+                  style: textTheme.bodySmall?.copyWith(
+                    color: scheme.secondary,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 7),
+            SizedBox(
+              height: 38,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                itemCount: state.notices.length,
+                separatorBuilder: (_, _) => const SizedBox(width: 7),
+                itemBuilder: (context, idx) {
+                  final notice = state.notices[idx];
+                  final orig = notice.originalTranslation;
+                  return ActionChip(
+                    avatar: Icon(
+                      notice.category.icon,
+                      size: 16,
+                      color: notice.category.color,
+                    ),
+                    label: Text(
+                      orig.title.length > 26
+                          ? '${orig.title.substring(0, 24)}…'
+                          : orig.title,
+                    ),
+                    onPressed: () {
+                      setState(() {
+                        _inputController.text = orig.body;
+                        _explicitSource = notice.originalLanguage;
+                        if (targetLang == notice.originalLanguage) {
+                          _targetOverride =
+                              notice.originalLanguage == AppLanguage.en
+                                  ? AppLanguage.ta
+                                  : AppLanguage.en;
+                        }
+                      });
+                      _runTranslation(state, _targetOverride ?? targetLang);
+                    },
+                  );
+                },
+              ),
+            ),
+            const SizedBox(height: 12),
+
             // Sample chips
             Text('Try a sample notice', style: textTheme.labelLarge),
             const SizedBox(height: 7),
