@@ -198,6 +198,35 @@ void main() {
       expect(created.translations.length, AppLanguage.values.length);
       expect(state.isRead(created.id), isTrue);
     });
+
+    test('uploads verified admin notice with PDF attachment metadata', () {
+      final state = _makeTestState();
+      final created = state.postNotice(
+        title: 'Ward Water Tank Schedule PDF',
+        body: 'Official 3-page PDF circular with tank cleaning dates.',
+        category: NoticeCategory.utilities,
+        urgency: NoticeUrgency.important,
+        neighbourhood: 'Oakwood East',
+        sourceLanguage: AppLanguage.en,
+        effectiveDate: 'Jan 5',
+        timeWindow: '9:00 AM – 4:00 PM',
+        location: 'Ward Office',
+        contact: '555-0101',
+        isAdminUpload: true,
+        attachment: const NoticeAttachment(
+          type: NoticeAttachmentType.pdf,
+          fileName: 'water_schedule.pdf',
+          sizeLabel: '420 KB',
+          pageCount: 3,
+        ),
+      );
+
+      expect(created.isAdminUpload, isTrue);
+      expect(created.isVerifiedIssuer, isTrue);
+      expect(created.attachment?.type, NoticeAttachmentType.pdf);
+      expect(created.attachment?.fileName, 'water_schedule.pdf');
+      expect(created.attachment?.pageCount, 3);
+    });
   });
 
   group('NotiLingo Widget Flows', () {

@@ -18,7 +18,7 @@
 - Urgent pinned alert banner for high-priority disruptions.
 - **Translated / Original / Compare** bilingual detail views with extracted key facts (Date, Time, Location, Contact, Issuer).
 - One-tap **Show original / Translate** toggle, **Listen** voice preview indicator, **Bookmark**, **Mark as Read** acknowledgement counter, **Copy**, and **Improve Translation** community edits.
-- **Post Notice** modal to publish new neighbourhood notices with automatic 7-language summaries.
+- **Post Notice** modal to publish new neighbourhood notices with automatic 12-language summaries, plus **Admin Upload Center** (`lib/widgets/admin_upload_notice_sheet.dart`) supporting **Text**, **Image Flyer**, and **PDF Document** notice uploads with verified badges and attachment preview cards.
 
 ### 2. Neighbourhood Class Registration (`Classes`)
 - Discover free and low-cost workshops across **Language, Digital Skills, Health & Yoga, Crafts & Art, Cooking, Youth & Kids, and Money Basics**.

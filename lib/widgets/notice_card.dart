@@ -90,6 +90,20 @@ class _NoticeCardState extends State<NoticeCard> {
                             icon: notice.category.icon,
                           ),
                           const SizedBox(width: 6),
+                          if (notice.attachment != null &&
+                              notice.attachment!.type != NoticeAttachmentType.text)
+                            Padding(
+                              padding: const EdgeInsets.only(right: 6),
+                              child: StatusPill(
+                                label: notice.attachment!.type.label,
+                                foreground: notice.attachment!.type.color,
+                                background: scheme.brightness == Brightness.dark
+                                    ? notice.attachment!.type.color
+                                        .withValues(alpha: 0.22)
+                                    : notice.attachment!.type.softColor,
+                                icon: notice.attachment!.type.icon,
+                              ),
+                            ),
                           if (notice.urgency != NoticeUrgency.info)
                             StatusPill(
                               label: notice.urgency.label,

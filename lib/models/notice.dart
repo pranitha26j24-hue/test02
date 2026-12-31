@@ -3,6 +3,65 @@ import 'app_language.dart';
 import '../services/translator_service.dart';
 import '../theme/app_theme.dart';
 
+enum NoticeAttachmentType {
+  text('Text', Icons.article_outlined, AppColors.royalBlue, AppColors.skyBlueSoft),
+  image('Image', Icons.image_outlined, AppColors.leafGreen, AppColors.mintSoft),
+  pdf('PDF', Icons.picture_as_pdf_outlined, AppColors.urgentCrimson, AppColors.urgentCrimsonSoft);
+
+  const NoticeAttachmentType(this.label, this.icon, this.color, this.softColor);
+
+  final String label;
+  final IconData icon;
+  final Color color;
+  final Color softColor;
+
+  static NoticeAttachmentType fromName(String? value) {
+    return NoticeAttachmentType.values.firstWhere(
+      (t) => t.name == value,
+      orElse: () => NoticeAttachmentType.text,
+    );
+  }
+}
+
+/// Metadata attached to a community notice uploaded as text, image, or PDF.
+class NoticeAttachment {
+  const NoticeAttachment({
+    required this.type,
+    required this.fileName,
+    this.filePath,
+    this.sizeLabel = '',
+    this.pageCount,
+    this.previewCaption = '',
+  });
+
+  final NoticeAttachmentType type;
+  final String fileName;
+  final String? filePath;
+  final String sizeLabel;
+  final int? pageCount;
+  final String previewCaption;
+
+  Map<String, dynamic> toJson() => {
+        'type': type.name,
+        'fileName': fileName,
+        'filePath': filePath,
+        'sizeLabel': sizeLabel,
+        'pageCount': pageCount,
+        'previewCaption': previewCaption,
+      };
+
+  factory NoticeAttachment.fromJson(Map<String, dynamic> json) {
+    return NoticeAttachment(
+      type: NoticeAttachmentType.fromName(json['type'] as String?),
+      fileName: json['fileName'] as String? ?? 'notice.txt',
+      filePath: json['filePath'] as String?,
+      sizeLabel: json['sizeLabel'] as String? ?? '',
+      pageCount: json['pageCount'] as int?,
+      previewCaption: json['previewCaption'] as String? ?? '',
+    );
+  }
+}
+
 enum NoticeCategory {
   utilities('Utilities', Icons.water_drop_rounded, AppColors.infoSlate, AppColors.infoSlateSoft),
   safety('Safety', Icons.shield_rounded, AppColors.urgentCrimson, AppColors.urgentCrimsonSoft),
@@ -119,6 +178,8 @@ class CommunityNotice {
     this.acknowledgedCount = 0,
     this.isPinned = false,
     this.isUserPosted = false,
+    this.isAdminUpload = false,
+    this.attachment,
   });
 
   final String id;
@@ -137,6 +198,8 @@ class CommunityNotice {
   final int acknowledgedCount;
   final bool isPinned;
   final bool isUserPosted;
+  final bool isAdminUpload;
+  final NoticeAttachment? attachment;
 
   static const TranslatorService _translator = TranslatorService();
 
@@ -144,8 +207,6 @@ class CommunityNotice {
     final direct = translations[lang];
     if (direct != null) return direct;
 
-    // Dynamically convert from original/English when a pre-authored regional
-    // translation isn't bundled yet (e.g., Malayalam, Telugu, Kannada, Bengali, Marathi).
     final base = translations[originalLanguage] ?? translations[AppLanguage.en]!;
     final sourceLang = translations.containsKey(originalLanguage)
         ? originalLanguage
@@ -188,6 +249,8 @@ class CommunityNotice {
     Map<AppLanguage, NoticeTranslation>? translations,
     int? acknowledgedCount,
     bool? isPinned,
+    bool? isAdminUpload,
+    NoticeAttachment? attachment,
   }) {
     return CommunityNotice(
       id: id,
@@ -206,6 +269,8 @@ class CommunityNotice {
       acknowledgedCount: acknowledgedCount ?? this.acknowledgedCount,
       isPinned: isPinned ?? this.isPinned,
       isUserPosted: isUserPosted,
+      isAdminUpload: isAdminUpload ?? this.isAdminUpload,
+      attachment: attachment ?? this.attachment,
     );
   }
 
@@ -226,6 +291,8 @@ class CommunityNotice {
         'acknowledgedCount': acknowledgedCount,
         'isPinned': isPinned,
         'isUserPosted': isUserPosted,
+        'isAdminUpload': isAdminUpload,
+        if (attachment != null) 'attachment': attachment!.toJson(),
       };
 
   factory CommunityNotice.fromJson(Map<String, dynamic> json) {
@@ -257,6 +324,10 @@ class CommunityNotice {
       acknowledgedCount: json['acknowledgedCount'] as int? ?? 0,
       isPinned: json['isPinned'] as bool? ?? false,
       isUserPosted: json['isUserPosted'] as bool? ?? false,
+      isAdminUpload: json['isAdminUpload'] as bool? ?? false,
+      attachment: json['attachment'] is Map<String, dynamic>
+          ? NoticeAttachment.fromJson(json['attachment'] as Map<String, dynamic>)
+          : null,
     );
   }
 }

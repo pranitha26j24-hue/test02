@@ -5,6 +5,7 @@ import '../models/app_language.dart';
 import '../models/community_class.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
+import '../widgets/admin_upload_notice_sheet.dart';
 import '../widgets/language_chip.dart';
 import '../widgets/notilingo_logo.dart';
 import '../widgets/registration_pass_sheet.dart';
@@ -430,6 +431,52 @@ class ProfileScreen extends StatelessWidget {
             Card(
               child: Column(
                 children: [
+                  SwitchListTile(
+                    secondary: TintedIconBox(
+                      icon: Icons.admin_panel_settings_outlined,
+                      color: AppColors.royalBlue,
+                    ),
+                    title: const Text(
+                      'Administrator Mode',
+                      style: TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    subtitle: const Text(
+                      'Enable uploading verified text, image & PDF notices',
+                    ),
+                    value: state.isAdminMode,
+                    onChanged: state.setAdminMode,
+                  ),
+                  const Divider(),
+                  ListTile(
+                    leading: TintedIconBox(
+                      icon: Icons.cloud_upload_outlined,
+                      color: AppColors.leafGreen,
+                    ),
+                    title: const Text(
+                      'Upload Community Notice',
+                      style: TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    subtitle: const Text(
+                      'Publish text, flyer image, or PDF circular',
+                    ),
+                    trailing: const Icon(Icons.chevron_right_rounded),
+                    onTap: () async {
+                      final created = await showAdminUploadNoticeSheet(
+                        context: context,
+                        state: state,
+                      );
+                      if (created != null && context.mounted) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              'Uploaded ${created.attachment?.type.label ?? 'Text'} notice',
+                            ),
+                          ),
+                        );
+                      }
+                    },
+                  ),
+                  const Divider(),
                   ListTile(
                     leading: TintedIconBox(
                       icon: Icons.login_rounded,

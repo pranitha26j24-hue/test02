@@ -5,6 +5,7 @@ import '../models/app_language.dart';
 import '../models/notice.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
+import '../widgets/admin_upload_notice_sheet.dart';
 import '../widgets/language_chip.dart';
 import '../widgets/notilingo_logo.dart';
 import '../widgets/notice_card.dart';
@@ -98,6 +99,25 @@ class _NoticesScreenState extends State<NoticesScreen> {
           ],
         ),
         actions: [
+          IconButton(
+            tooltip: 'Admin upload (text, image, PDF)',
+            onPressed: () async {
+              final created = await showAdminUploadNoticeSheet(
+                context: context,
+                state: state,
+              );
+              if (created != null && context.mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      'Uploaded verified ${created.attachment?.type.label ?? 'Text'} notice',
+                    ),
+                  ),
+                );
+              }
+            },
+            icon: const Icon(Icons.cloud_upload_outlined, size: 22),
+          ),
           IconButton(
             tooltip: 'App tour & tips',
             onPressed: () => Navigator.of(context).push(

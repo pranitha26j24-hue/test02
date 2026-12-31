@@ -34,6 +34,7 @@ class AppState extends ChangeNotifier {
   final Map<String, ClassRegistration> _registrations = {};
   final List<TranslationRecord> _translationHistory = [];
 
+  bool _isAdminMode = false;
   UserProfile _profile = const UserProfile();
   String _selectedNeighbourhoodFilter = Neighbourhoods.all;
   bool _isHydrated = false;
@@ -42,6 +43,7 @@ class AppState extends ChangeNotifier {
   // Getters
   bool get isHydrated => _isHydrated;
   int get activeTabIndex => _activeTabIndex;
+  bool get isAdminMode => _isAdminMode;
   UserProfile get profile => _profile;
   AppLanguage get preferredLanguage => _profile.preferredLanguage;
   String get selectedNeighbourhoodFilter => _selectedNeighbourhoodFilter;
@@ -197,6 +199,12 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  void setAdminMode(bool enabled) {
+    if (_isAdminMode == enabled) return;
+    _isAdminMode = enabled;
+    notifyListeners();
+  }
+
   void setPreferredLanguage(AppLanguage language) {
     if (_profile.preferredLanguage == language) return;
     _profile = _profile.copyWith(preferredLanguage: language);
@@ -326,6 +334,8 @@ class AppState extends ChangeNotifier {
     required String contact,
     String actionNeeded = '',
     String? issuer,
+    bool isAdminUpload = false,
+    NoticeAttachment? attachment,
   }) {
     final translatedTitles =
         _translator.generateQuickSummaryMap(title, sourceLanguage);
@@ -359,9 +369,9 @@ class AppState extends ChangeNotifier {
       urgency: urgency,
       neighbourhood: neighbourhood,
       issuer: (issuer == null || issuer.trim().isEmpty)
-          ? _profile.displayName
+          ? (isAdminUpload ? 'Neighbourhood Admin Office' : _profile.displayName)
           : issuer.trim(),
-      isVerifiedIssuer: false,
+      isVerifiedIssuer: isAdminUpload,
       postedAt: DateTime.now(),
       originalLanguage: sourceLanguage,
       effectiveDate: effectiveDate.trim().isEmpty ? 'Today' : effectiveDate.trim(),
@@ -372,6 +382,8 @@ class AppState extends ChangeNotifier {
       acknowledgedCount: 1,
       isPinned: urgency == NoticeUrgency.urgent,
       isUserPosted: true,
+      isAdminUpload: isAdminUpload,
+      attachment: attachment,
     );
 
     _notices.insert(0, notice);

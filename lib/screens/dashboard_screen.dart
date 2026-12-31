@@ -6,7 +6,7 @@ import '../models/community_class.dart';
 import '../models/notice.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
-import '../widgets/host_class_sheet.dart';
+import '../widgets/admin_upload_notice_sheet.dart';
 import '../widgets/language_chip.dart';
 import '../widgets/notilingo_logo.dart';
 import '../widgets/notice_card.dart';
@@ -180,20 +180,20 @@ class DashboardScreen extends StatelessWidget {
                   onTap: () => state.setTab(2),
                 ),
                 _QuickActionData(
-                  icon: Icons.event_available_outlined,
-                  label: 'Host Class',
-                  caption: 'Lead workshop',
+                  icon: Icons.cloud_upload_outlined,
+                  label: 'Admin Upload',
+                  caption: 'Text, Image, PDF',
                   color: AppColors.royalBlueDark,
                   onTap: () async {
-                    final created = await showHostClassSheet(
+                    final created = await showAdminUploadNoticeSheet(
                       context: context,
                       state: state,
                     );
                     if (created != null && context.mounted) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
+                        SnackBar(
                           content: Text(
-                            'Your class is now open for registration',
+                            'Uploaded verified ${created.attachment?.type.label ?? 'Text'} notice',
                           ),
                         ),
                       );

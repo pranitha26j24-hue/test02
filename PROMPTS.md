@@ -233,3 +233,23 @@ Added end-to-end **Voice Input** and **Text-to-Speech (TTS)** controls to help r
 - Built `SpeechReadoutBar` (`lib/widgets/speech_readout_bar.dart`) embedded inside `NoticeDetailScreen` and `TranslateScreen`, and upgraded `NoticeCard` **Listen** buttons to use live `VoiceService` state.
 - Built `VoiceInputSheet` (`lib/widgets/voice_input_sheet.dart`) featuring an animated pulsing microphone & waveform, 12-language selector, regional spoken presets (English, Tamil, Hindi, Malayalam, Telugu), editable live transcript, and one-tap **Translate Speech** directly into `TranslateScreen`.
 - Wired `VoiceService` globally via `MultiProvider` in `lib/main.dart` and added unit/widget tests in `test/notilingo_test.dart`.
+
+---
+
+## Prompt 12 — Upload Community Notices
+
+- **Author / GitHub Username:** `pranitha26j24-hue`
+- **Repository:** `https://github.com/pranitha26j24-hue/test02`
+- **Date:** 2026-12-31
+
+### Prompt Text
+
+> `12 – Upload Community Notices:Allow administrators to upload notices as text, images and PDF documents.`
+
+### Outcome Summary
+
+Implemented an **Admin Upload Center** enabling administrators to upload verified community notices as **Text**, **Image Flyers**, or **PDF Documents**:
+- Extended `CommunityNotice` (`lib/models/notice.dart`) with `NoticeAttachmentType` (`text`, `image`, `pdf`), `NoticeAttachment` metadata (file name, path, size, page count, preview caption), and `isAdminUpload` with backward-compatible JSON serialization.
+- Built `showAdminUploadNoticeSheet` (`lib/widgets/admin_upload_notice_sheet.dart`) with a `Text / Image / PDF` format switcher, file metadata inputs, sample flyer image & sample PDF circular presets, issuer authority, category/priority/area/language selectors, and automatic 12-language summaries.
+- Added `isAdminMode` state in `AppState`, **Administrator Mode** & **Upload Community Notice** controls in `ProfileScreen`, upload icon in `NoticesScreen`, and **Admin Upload** quick-access button in `DashboardScreen`.
+- Displayed attachment badges (`Image` / `PDF`) on `NoticeCard` and a dedicated `_AttachmentPreviewCard` with copyable file reference in `NoticeDetailScreen`.

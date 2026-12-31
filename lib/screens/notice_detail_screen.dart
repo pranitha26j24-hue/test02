@@ -214,6 +214,13 @@ class _NoticeDetailScreenState extends State<NoticeDetailScreen> {
 
           const SizedBox(height: 14),
 
+          // Attached Document / Image Flyer Preview Card (Admin uploads)
+          if (notice.attachment != null &&
+              notice.attachment!.type != NoticeAttachmentType.text) ...[
+            _AttachmentPreviewCard(attachment: notice.attachment!),
+            const SizedBox(height: 14),
+          ],
+
           // Key extracted facts card
           Container(
             padding: const EdgeInsets.all(16),
@@ -461,6 +468,92 @@ class _ContentCard extends StatelessWidget {
             ],
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _AttachmentPreviewCard extends StatelessWidget {
+  const _AttachmentPreviewCard({required this.attachment});
+
+  final NoticeAttachment attachment;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+    final type = attachment.type;
+
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: scheme.surface,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: type.color.withValues(alpha: 0.35)),
+      ),
+      child: Row(
+        children: [
+          TintedIconBox(
+            icon: type.icon,
+            color: type.color,
+            size: 48,
+            iconSize: 24,
+            radius: 14,
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    StatusPill(
+                      label: '${type.label} Attachment',
+                      foreground: type.color,
+                      background: scheme.brightness == Brightness.dark
+                          ? type.color.withValues(alpha: 0.22)
+                          : type.softColor,
+                    ),
+                    if (attachment.pageCount != null) ...[
+                      const SizedBox(width: 6),
+                      Text(
+                        '${attachment.pageCount} pages',
+                        style: textTheme.bodySmall,
+                      ),
+                    ],
+                  ],
+                ),
+                const SizedBox(height: 5),
+                Text(
+                  attachment.fileName,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                if (attachment.sizeLabel.isNotEmpty)
+                  Text(attachment.sizeLabel, style: textTheme.bodySmall),
+              ],
+            ),
+          ),
+          IconButton(
+            tooltip: 'Copy file reference',
+            onPressed: () {
+              Clipboard.setData(
+                ClipboardData(
+                  text: attachment.filePath ?? attachment.fileName,
+                ),
+              );
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text('Copied ${attachment.fileName} reference'),
+                ),
+              );
+            },
+            icon: Icon(Icons.copy_rounded, color: type.color, size: 19),
+          ),
+        ],
       ),
     );
   }
