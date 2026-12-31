@@ -13,6 +13,7 @@ import '../widgets/registration_pass_sheet.dart';
 import '../widgets/responsive_layout.dart';
 import '../widgets/section_header.dart';
 import 'class_detail_screen.dart';
+import 'class_registration_screen.dart';
 
 enum _ClassFeedMode { all, registered, waitlist }
 
@@ -83,6 +84,15 @@ class _ClassesScreenState extends State<ClassesScreen> {
         titleSpacing: hPad.left,
         title: const Text('Neighbourhood Classes'),
         actions: [
+          IconButton(
+            tooltip: 'Open registration form',
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => const ClassRegistrationScreen(),
+              ),
+            ),
+            icon: const Icon(Icons.assignment_ind_outlined, size: 22),
+          ),
           Padding(
             padding: EdgeInsets.only(right: hPad.right),
             child: LanguageChip(

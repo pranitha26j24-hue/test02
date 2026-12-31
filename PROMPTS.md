@@ -274,3 +274,24 @@ Reorganized **NotiLingo** community notices into the 6 structured categories wit
 - Updated seed data (`lib/data/seed_notices.dart`) so every single category has a rich multilingual notice (including a PDF circular for Government Announcements and an image flyer poster for Health).
 - Added a **Notice Categories** browse grid on `DashboardScreen` with live notice counts that open `NoticesScreen` pre-filtered to the tapped category (`AppState.openNoticesForCategory(...)`), and added category counts to filter chips in `NoticesScreen`.
 - Added unit tests in `test/notilingo_test.dart` verifying all 6 categories, seed distribution, and legacy mapping.
+
+---
+
+## Prompt 14 — Class Registration
+
+- **Author / GitHub Username:** `pranitha26j24-hue`
+- **Repository:** `https://github.com/pranitha26j24-hue/test02`
+- **Date:** 2026-12-31
+
+### Prompt Text
+
+> `14 – Class Registration`
+> `Create a class registration form with student name, class name, contact details and registration date.`
+
+### Outcome Summary
+
+Built a full-page **Class Registration Form** and upgraded the quick-register sheet:
+- Created `lib/screens/class_registration_screen.dart` with validated **Student Name**, **Class Name** dropdown (showing fees, schedule & available seats), **Contact Details** (phone or email), interactive **Registration Date** picker (`showDatePicker`), seat count, language help selector, and optional notes.
+- Updated `AppState.registerForClass(...)` (`lib/state/app_state.dart`) to accept and persist custom `registrationDate` values.
+- Upgraded `lib/widgets/register_class_sheet.dart` with **Student Name**, **Contact Details**, and **Registration Date** picker.
+- Added direct access via the **Registration Form** icon in `ClassesScreen`.

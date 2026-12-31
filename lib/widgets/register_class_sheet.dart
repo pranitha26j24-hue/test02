@@ -38,14 +38,20 @@ class _RegisterClassFormState extends State<_RegisterClassForm> {
   late final TextEditingController _nameController;
   late final TextEditingController _contactController;
   final _notesController = TextEditingController();
+  DateTime _registrationDate = DateTime.now();
   int _seats = 1;
   late AppLanguage _supportLanguage;
 
   @override
   void initState() {
     super.initState();
-    _nameController = TextEditingController(text: widget.state.profile.displayName);
-    _contactController = TextEditingController(text: '555-0199');
+    _nameController =
+        TextEditingController(text: widget.state.profile.displayName);
+    _contactController = TextEditingController(
+      text: widget.state.profile.mobileNumber.isNotEmpty
+          ? widget.state.profile.mobileNumber
+          : widget.state.profile.email,
+    );
     _supportLanguage = widget.state.preferredLanguage;
   }
 
@@ -55,6 +61,27 @@ class _RegisterClassFormState extends State<_RegisterClassForm> {
     _contactController.dispose();
     _notesController.dispose();
     super.dispose();
+  }
+
+  String _formatDate(DateTime dt) {
+    const months = [
+      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+    ];
+    return '${dt.day} ${months[dt.month - 1]} ${dt.year}';
+  }
+
+  Future<void> _pickDate() async {
+    final now = DateTime.now();
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: _registrationDate,
+      firstDate: now.subtract(const Duration(days: 7)),
+      lastDate: now.add(const Duration(days: 365)),
+    );
+    if (picked != null && mounted) {
+      setState(() => _registrationDate = picked);
+    }
   }
 
   @override
@@ -80,12 +107,12 @@ class _RegisterClassFormState extends State<_RegisterClassForm> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(
-                  isWaitlist ? 'Join Waitlist' : 'Register for Class',
+                  isWaitlist ? 'Join Waitlist' : 'Class Registration',
                   style: textTheme.titleLarge,
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  '$title • ${cls.scheduleDay}, ${cls.scheduleTime}',
+                  'Class: $title • ${cls.scheduleDay}, ${cls.scheduleTime}',
                   style: textTheme.bodyMedium?.copyWith(color: scheme.primary),
                 ),
                 const SizedBox(height: 16),
@@ -93,25 +120,38 @@ class _RegisterClassFormState extends State<_RegisterClassForm> {
                   controller: _nameController,
                   textInputAction: TextInputAction.next,
                   decoration: const InputDecoration(
-                    labelText: 'Attendee Name',
+                    labelText: 'Student Name',
                     prefixIcon: Icon(Icons.person_outline_rounded),
                   ),
                   validator: (val) => (val == null || val.trim().isEmpty)
-                      ? 'Please enter your name'
+                      ? 'Please enter the student name'
                       : null,
                 ),
                 const SizedBox(height: 12),
                 TextFormField(
                   controller: _contactController,
                   textInputAction: TextInputAction.next,
-                  keyboardType: TextInputType.phone,
+                  keyboardType: TextInputType.emailAddress,
                   decoration: const InputDecoration(
-                    labelText: 'Phone or Email (for updates)',
-                    prefixIcon: Icon(Icons.phone_outlined),
+                    labelText: 'Contact Details (Phone or Email)',
+                    prefixIcon: Icon(Icons.contact_phone_outlined),
                   ),
                   validator: (val) => (val == null || val.trim().isEmpty)
                       ? 'Please enter a phone number or email'
                       : null,
+                ),
+                const SizedBox(height: 12),
+                InkWell(
+                  borderRadius: BorderRadius.circular(16),
+                  onTap: _pickDate,
+                  child: InputDecorator(
+                    decoration: const InputDecoration(
+                      labelText: 'Registration Date',
+                      prefixIcon: Icon(Icons.calendar_today_rounded),
+                      suffixIcon: Icon(Icons.edit_calendar_rounded),
+                    ),
+                    child: Text(_formatDate(_registrationDate)),
+                  ),
                 ),
                 const SizedBox(height: 12),
 
@@ -141,6 +181,7 @@ class _RegisterClassFormState extends State<_RegisterClassForm> {
                     Expanded(
                       child: DropdownButtonFormField<AppLanguage>(
                         initialValue: _supportLanguage,
+                        isExpanded: true,
                         decoration: const InputDecoration(
                           labelText: 'Language Help',
                           prefixIcon: Icon(Icons.translate_rounded),
@@ -190,6 +231,7 @@ class _RegisterClassFormState extends State<_RegisterClassForm> {
                       seats: _seats,
                       supportLanguage: _supportLanguage,
                       notes: _notesController.text,
+                      registrationDate: _registrationDate,
                     );
                     Navigator.pop(context, reg);
                   },

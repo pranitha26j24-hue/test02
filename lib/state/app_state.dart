@@ -418,6 +418,7 @@ class AppState extends ChangeNotifier {
     required int seats,
     required AppLanguage supportLanguage,
     String notes = '',
+    DateTime? registrationDate,
   }) {
     final idx = _classes.indexWhere((c) => c.id == classId);
     if (idx == -1) {
@@ -440,7 +441,7 @@ class AppState extends ChangeNotifier {
       seats: seats,
       supportLanguage: supportLanguage,
       status: status,
-      registeredAt: DateTime.now(),
+      registeredAt: registrationDate ?? DateTime.now(),
       notes: notes.trim(),
     );
 
