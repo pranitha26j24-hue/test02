@@ -11,6 +11,7 @@ import '../widgets/registration_pass_sheet.dart';
 import '../widgets/responsive_layout.dart';
 import '../widgets/section_header.dart';
 import 'class_detail_screen.dart';
+import 'login_screen.dart';
 import 'notice_detail_screen.dart';
 import 'onboarding_screen.dart';
 import 'signup_screen.dart';
@@ -429,6 +430,26 @@ class ProfileScreen extends StatelessWidget {
             Card(
               child: Column(
                 children: [
+                  ListTile(
+                    leading: TintedIconBox(
+                      icon: Icons.login_rounded,
+                      color: scheme.secondary,
+                    ),
+                    title: const Text(
+                      'User Login / Switch Account',
+                      style: TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    subtitle: const Text(
+                      'Secure login with password recovery',
+                    ),
+                    trailing: const Icon(Icons.chevron_right_rounded),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const LoginScreen(isPreview: true),
+                      ),
+                    ),
+                  ),
+                  const Divider(),
                   ListTile(
                     leading: TintedIconBox(
                       icon: Icons.person_add_alt_1_outlined,

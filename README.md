@@ -42,6 +42,7 @@
 - **Branded Animated Splash Screen:** Full-bleed Blue-White-Green launch screen (`lib/screens/splash_screen.dart`) with animated logo, two-tone wordmark, tagline, pulsing dots, progress loader, cycling status text, and matching Android native launch background (`#145DA0`).
 - **Welcome Page & Login Sheet:** Purpose-driven landing screen (`lib/screens/welcome_screen.dart`) featuring **Get Started** and **Login** buttons (`lib/widgets/login_sheet.dart`), live language switching, and responsive 2-column desktop/tablet layout.
 - **User Registration (Sign Up):** Validated signup page (`lib/screens/signup_screen.dart`) with **Full Name**, **Email**, **Mobile Number**, **Password** (with live strength indicator), **Preferred Language**, optional neighbourhood picker, and local profile persistence.
+- **Secure User Login:** Full-page responsive login screen (`lib/screens/login_screen.dart`) with **Email**, **Password** (show/hide toggle, never stored in plain text), 5-attempt lockout cooldown, **Remember me**, and interactive **Forgot Password** email recovery flow.
 - **Adaptive Navigation:** Bottom `NavigationBar` on phones (`< 720px`) and left `NavigationRail` on tablets & desktop web (`>= 720px`).
 - **Responsive Grids & Centering:** 2-column card grids on Notices, Classes, Translator workspace, and Phrasebook for larger viewports with comfortable max-width reading containers.
 - **Interactive App Tour:** 3-step swipeable walkthrough with instant reading language selection (`lib/screens/onboarding_screen.dart`).

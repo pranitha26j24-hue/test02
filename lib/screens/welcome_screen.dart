@@ -1,13 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
-import '../app_shell.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
 import '../widgets/language_chip.dart';
-import '../widgets/login_sheet.dart';
 import '../widgets/notilingo_logo.dart';
 import '../widgets/responsive_layout.dart';
+import 'login_screen.dart';
 import 'onboarding_screen.dart';
 import 'signup_screen.dart';
 
@@ -22,39 +21,12 @@ class WelcomeScreen extends StatelessWidget {
   /// When opened from Profile -> "View Welcome Page", buttons return smoothly.
   final bool isPreview;
 
-  void _enterApp(BuildContext context, {String? message}) {
-    if (message != null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(message)),
-      );
-    }
-    if (isPreview) {
-      Navigator.of(context).maybePop();
-      return;
-    }
-    Navigator.of(context).pushReplacement(
-      PageRouteBuilder<void>(
-        transitionDuration: const Duration(milliseconds: 380),
-        pageBuilder: (context, animation, secondaryAnimation) =>
-            const AppShell(),
-        transitionsBuilder: (context, animation, secondaryAnimation, child) {
-          return FadeTransition(
-            opacity: CurvedAnimation(
-              parent: animation,
-              curve: Curves.easeOutCubic,
-            ),
-            child: child,
-          );
-        },
+  Future<void> _handleLogin(BuildContext context) async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => LoginScreen(isPreview: isPreview),
       ),
     );
-  }
-
-  Future<void> _handleLogin(BuildContext context) async {
-    final success = await showLoginSheet(context: context);
-    if (success == true && context.mounted) {
-      _enterApp(context, message: 'Signed in to NotiLingo');
-    }
   }
 
   @override

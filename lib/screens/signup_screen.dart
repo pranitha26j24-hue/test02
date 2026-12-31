@@ -5,9 +5,9 @@ import '../app_shell.dart';
 import '../models/app_language.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
-import '../widgets/login_sheet.dart';
 import '../widgets/notilingo_logo.dart';
 import '../widgets/responsive_layout.dart';
+import 'login_screen.dart';
 
 /// User Registration / Sign Up page collecting name, email, mobile number,
 /// password (with live strength indicator), and preferred reading language.
@@ -128,10 +128,11 @@ class _SignupScreenState extends State<SignupScreen> {
   }
 
   Future<void> _openLogin() async {
-    final ok = await showLoginSheet(context: context);
-    if (ok == true && mounted) {
-      _enterApp('Signed in to NotiLingo');
-    }
+    await Navigator.of(context).pushReplacement(
+      MaterialPageRoute<void>(
+        builder: (_) => LoginScreen(isPreview: widget.isPreview),
+      ),
+    );
   }
 
   @override

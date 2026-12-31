@@ -126,3 +126,24 @@ Developed a responsive, fully validated **User Registration (Sign Up)** page for
 - Extended `UserProfile` (`lib/models/user_profile.dart`) and `AppState.registerUser(...)` (`lib/state/app_state.dart`) to persist `email`, `mobileNumber`, `preferredLanguage`, and `isRegistered` locally.
 - Connected **Get Started** on `WelcomeScreen`, **Create Account** on `LoginSheet`, and **User Registration (Sign Up)** in `ProfileScreen` (plus email/mobile fields in Edit Profile).
 - Added widget test coverage verifying full registration, password strength feedback, and navigation into `AppShell` in `test/notilingo_test.dart`.
+
+---
+
+## Prompt 7 — User Login
+
+- **Author / GitHub Username:** `pranitha26j24-hue`
+- **Repository:** `https://github.com/pranitha26j24-hue/test02`
+- **Date:** 2026-12-31
+
+### Prompt Text
+
+> `7– User Login:Create a secure login page with email, password and forgot-password functionality. push and commit this prompt in username pranitha26j24-hue ,repository:github.com/pranitha26j24-hue/test02`
+
+### Outcome Summary
+
+Built a full-page, responsive, security-focused **User Login** experience for **NotiLingo**:
+- Created `lib/screens/login_screen.dart` featuring validated **Email Address** & **Password** fields (show/hide toggle, autofill hints, submission loading state), **Remember me**, and **never storing plaintext passwords** on device.
+- Added brute-force protection with an automatic **30-second lockout cooldown** after 5 failed sign-in attempts and clear inline error banners.
+- Implemented an interactive **Forgot Password** modal flow with email validation, masked email confirmation (`p****a@domain`), and resend / try-another-email controls.
+- Connected `LoginScreen` from `WelcomeScreen`, `SignupScreen`, and `ProfileScreen` (**User Login / Switch Account**), plus **Continue as Guest** and **Create Account** links.
+- Updated `test/notilingo_test.dart` to verify `LoginScreen`, Forgot Password recovery flow, and guest entry into `AppShell`.

@@ -6,6 +6,7 @@ import 'package:notilingo/models/community_class.dart';
 import 'package:notilingo/models/notice.dart';
 import 'package:notilingo/services/storage_service.dart';
 import 'package:notilingo/services/translator_service.dart';
+import 'package:notilingo/screens/login_screen.dart';
 import 'package:notilingo/screens/onboarding_screen.dart';
 import 'package:notilingo/screens/signup_screen.dart';
 import 'package:notilingo/screens/splash_screen.dart';
@@ -282,7 +283,7 @@ void main() {
       expect(find.text('Login'), findsOneWidget);
     });
 
-    testWidgets('WelcomeScreen opens Login sheet and navigates via Get Started', (tester) async {
+    testWidgets('WelcomeScreen opens LoginScreen, tests Forgot Password, and logs in', (tester) async {
       final state = _makeTestState();
       await tester.pumpWidget(
         NotiLingoApp(state: state, showSplash: false, showWelcome: true),
@@ -291,14 +292,25 @@ void main() {
 
       expect(find.text('Understand every notice.\nJoin every class.'), findsOneWidget);
 
-      // Open Login bottom sheet
+      // Open full-page LoginScreen
       await tester.ensureVisible(find.text('Login'));
       await tester.tap(find.text('Login'));
       await tester.pumpAndSettle();
-      expect(find.text('Welcome Back'), findsOneWidget);
-      expect(find.text('Continue as Guest'), findsOneWidget);
+      expect(find.byType(LoginScreen), findsOneWidget);
+      expect(find.text('Forgot Password?'), findsOneWidget);
+
+      // Test Forgot Password flow
+      await tester.tap(find.text('Forgot Password?'));
+      await tester.pumpAndSettle();
+      expect(find.text('Reset Password'), findsOneWidget);
+      await tester.tap(find.text('Send Reset Link'));
+      await tester.pumpAndSettle();
+      expect(find.text('Reset Link Sent'), findsOneWidget);
+      await tester.tap(find.text('Back to Log In'));
+      await tester.pumpAndSettle();
 
       // Guest sign-in enters AppShell
+      await tester.ensureVisible(find.text('Continue as Guest'));
       await tester.tap(find.text('Continue as Guest'));
       await tester.pumpAndSettle();
       expect(find.text('Post Notice'), findsOneWidget);
