@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import 'app_shell.dart';
+import 'screens/splash_screen.dart';
 import 'state/app_state.dart';
 import 'theme/app_theme.dart';
 
@@ -15,9 +16,14 @@ void main() {
 }
 
 class NotiLingoApp extends StatelessWidget {
-  const NotiLingoApp({super.key, this.state});
+  const NotiLingoApp({
+    super.key,
+    this.state,
+    this.showSplash = true,
+  });
 
   final AppState? state;
+  final bool showSplash;
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +31,7 @@ class NotiLingoApp extends StatelessWidget {
     if (providedState != null) {
       return ChangeNotifierProvider<AppState>.value(
         value: providedState,
-        child: const _NotiLingoMaterialApp(),
+        child: _NotiLingoMaterialApp(showSplash: showSplash),
       );
     }
 
@@ -35,13 +41,15 @@ class NotiLingoApp extends StatelessWidget {
         unawaited(s.hydrate());
         return s;
       },
-      child: const _NotiLingoMaterialApp(),
+      child: _NotiLingoMaterialApp(showSplash: showSplash),
     );
   }
 }
 
 class _NotiLingoMaterialApp extends StatelessWidget {
-  const _NotiLingoMaterialApp();
+  const _NotiLingoMaterialApp({required this.showSplash});
+
+  final bool showSplash;
 
   @override
   Widget build(BuildContext context) {
@@ -61,7 +69,7 @@ class _NotiLingoMaterialApp extends StatelessWidget {
           child: child ?? const SizedBox.shrink(),
         );
       },
-      home: const AppShell(),
+      home: showSplash ? const SplashScreen() : const AppShell(),
     );
   }
 }

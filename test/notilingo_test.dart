@@ -7,6 +7,7 @@ import 'package:notilingo/models/notice.dart';
 import 'package:notilingo/services/storage_service.dart';
 import 'package:notilingo/services/translator_service.dart';
 import 'package:notilingo/screens/onboarding_screen.dart';
+import 'package:notilingo/screens/splash_screen.dart';
 import 'package:notilingo/widgets/notilingo_logo.dart';
 import 'package:notilingo/state/app_state.dart';
 
@@ -138,7 +139,7 @@ void main() {
   group('NotiLingo Widget Flows', () {
     testWidgets('renders Notices feed and switches tabs cleanly', (tester) async {
       final state = _makeTestState();
-      await tester.pumpWidget(NotiLingoApp(state: state));
+      await tester.pumpWidget(NotiLingoApp(state: state, showSplash: false));
       await tester.pumpAndSettle();
 
       expect(find.byType(NotiLingoLogoMark), findsWidgets);
@@ -170,7 +171,7 @@ void main() {
 
     testWidgets('switches reading language live on Notices screen', (tester) async {
       final state = _makeTestState();
-      await tester.pumpWidget(NotiLingoApp(state: state));
+      await tester.pumpWidget(NotiLingoApp(state: state, showSplash: false));
       await tester.pumpAndSettle();
 
       await tester.tap(find.text('EN'));
@@ -184,7 +185,7 @@ void main() {
 
     testWidgets('opens notice detail and toggles Compare view', (tester) async {
       final state = _makeTestState();
-      await tester.pumpWidget(NotiLingoApp(state: state));
+      await tester.pumpWidget(NotiLingoApp(state: state, showSplash: false));
       await tester.pumpAndSettle();
 
       await tester.tap(find.text('Scheduled Water Supply Interruption').first);
@@ -200,7 +201,7 @@ void main() {
 
     testWidgets('supports dark mode toggle in Profile', (tester) async {
       final state = _makeTestState();
-      await tester.pumpWidget(NotiLingoApp(state: state));
+      await tester.pumpWidget(NotiLingoApp(state: state, showSplash: false));
       await tester.pumpAndSettle();
 
       await tester.tap(find.text('Profile'));
@@ -219,7 +220,7 @@ void main() {
       addTearDown(tester.view.reset);
 
       final state = _makeTestState();
-      await tester.pumpWidget(NotiLingoApp(state: state));
+      await tester.pumpWidget(NotiLingoApp(state: state, showSplash: false));
       await tester.pumpAndSettle();
 
       expect(find.byType(NavigationRail), findsOneWidget);
@@ -231,6 +232,7 @@ void main() {
       await tester.pumpWidget(
         NotiLingoApp(
           state: state,
+          showSplash: false,
         ),
       );
       await tester.pumpAndSettle();
@@ -248,6 +250,21 @@ void main() {
       await tester.tap(find.text('Continue'));
       await tester.pumpAndSettle();
       expect(find.text('Start Exploring'), findsOneWidget);
+    });
+
+    testWidgets('renders animated SplashScreen and transitions to AppShell', (tester) async {
+      final state = _makeTestState();
+      await tester.pumpWidget(NotiLingoApp(state: state));
+      await tester.pump(const Duration(milliseconds: 200));
+
+      expect(find.byType(SplashScreen), findsOneWidget);
+      expect(find.byType(NotiLingoLogoMark), findsOneWidget);
+      expect(find.text('COMMUNITY NOTICES • LOCAL CLASSES'), findsOneWidget);
+      expect(find.byType(LinearProgressIndicator), findsOneWidget);
+
+      await tester.pump(const Duration(milliseconds: 2600));
+      await tester.pumpAndSettle();
+      expect(find.text('Post Notice'), findsOneWidget);
     });
   });
 }

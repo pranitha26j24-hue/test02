@@ -39,6 +39,7 @@
 - Quick access to **My Class Registrations**, **Saved Notices**, **Replay Welcome Tour**, and **Reset Demo Data**.
 
 ### 5. Responsive UI/UX Design
+- **Branded Animated Splash Screen:** Full-bleed Blue-White-Green launch screen (`lib/screens/splash_screen.dart`) with animated logo, two-tone wordmark, tagline, pulsing dots, progress loader, cycling status text, and matching Android native launch background (`#145DA0`).
 - **Adaptive Navigation:** Bottom `NavigationBar` on phones (`< 720px`) and left `NavigationRail` on tablets & desktop web (`>= 720px`).
 - **Responsive Grids & Centering:** 2-column card grids on Notices, Classes, Translator workspace, and Phrasebook for larger viewports with comfortable max-width reading containers.
 - **Interactive App Tour:** 3-step swipeable walkthrough with instant reading language selection (`lib/screens/onboarding_screen.dart`).

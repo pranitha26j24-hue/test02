@@ -63,3 +63,24 @@ Upgraded **NotiLingo** with a modern, cohesive, responsive, and user-friendly UI
 - **Interactive Welcome Tour** (`lib/screens/onboarding_screen.dart`): 3-step swipeable onboarding introducing Community Notices, Local Classes, and live preferred language selection — accessible anytime from the Notices header or Profile.
 - **Elevated Notices & Classes Screens**: added a welcoming Blue-to-Green gradient hero card on Notices with quick actions, animated filter chips, interactive stat tiles on Classes, and responsive 2-column grids on wider screens.
 - **Side-by-Side Translator & Refined Profile**: responsive 2-column input/output translation workspace and phrasebook grid on wide viewports, elevated rounded card hierarchy, soft brand-tinted shadows, `SegmentedButton` styling, and smooth platform page transitions in `lib/theme/app_theme.dart`.
+
+---
+
+## Prompt 4 — Splash Screen
+
+- **Author / GitHub Username:** `pranitha26j24-hue`
+- **Repository:** `https://github.com/pranitha26j24-hue/test02`
+- **Date:** 2026-12-31
+
+### Prompt Text
+
+> `4 – Splash Screen`
+> `Create a splash screen with the Notilingo logo, tagline and loading animation .push and commit this prompt in username pranitha26j24-hue ,repository:github.com/pranitha26j24-hue/test02`
+
+### Outcome Summary
+
+Created an animated, branded launch **Splash Screen** for **NotiLingo**:
+- Built `lib/screens/splash_screen.dart` featuring a full-bleed Blue → Sky → Green gradient, ambient drifting translucent rings, frosted glowing `NotiLingoLogoMark`, animated two-tone `NotiLingoWordmark`, tagline badge (`COMMUNITY NOTICES • LOCAL CLASSES`), subtitle (`Every neighbour informed, in every language.`), pulsing three-dot indicator, cycling status messages, and a sleek linear progress loader synced with state hydration.
+- Smooth fade & scale transition directly into `AppShell` once loaded, plus a **Preview Splash Screen** option in `Profile` to replay it anytime.
+- Updated Android native launch backgrounds (`launch_background.xml` & `colors.xml`) to `#145DA0` with the centered launcher icon to eliminate white startup flicker.
+- Wired `SplashScreen` as the app entry route in `lib/main.dart` and added widget test coverage in `test/notilingo_test.dart`.

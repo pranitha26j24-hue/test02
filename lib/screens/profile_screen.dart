@@ -13,6 +13,7 @@ import '../widgets/section_header.dart';
 import 'class_detail_screen.dart';
 import 'notice_detail_screen.dart';
 import 'onboarding_screen.dart';
+import 'splash_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -426,6 +427,26 @@ class ProfileScreen extends StatelessWidget {
             Card(
               child: Column(
                 children: [
+                  ListTile(
+                    leading: TintedIconBox(
+                      icon: Icons.play_circle_outline_rounded,
+                      color: scheme.primary,
+                    ),
+                    title: const Text(
+                      'Preview Splash Screen',
+                      style: TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    subtitle: const Text(
+                      'Replay the animated NotiLingo logo & loader',
+                    ),
+                    trailing: const Icon(Icons.chevron_right_rounded),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const SplashScreen(isPreview: true),
+                      ),
+                    ),
+                  ),
+                  const Divider(),
                   ListTile(
                     leading: TintedIconBox(
                       icon: Icons.explore_outlined,
